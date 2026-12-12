@@ -60,6 +60,7 @@ packages/
 
 ## Workflow
 
+- **Toute branche part de `dev`**, juste après `git fetch && git pull` sur `dev`. Toute PR cible `dev` ; seul l'humain fusionne `dev` dans `main`.
 - **Un ticket = une branche = une PR.** Nom de branche : `feat/<numéro>-<slug>` (ou `fix/`, `chore/`, `docs/`).
 - Commits au format Conventional Commits : `feat(core): add TicketProvider port (#6)`.
 - La PR référence son ticket (`Closes #<numéro>`) et reprend ses critères de fin, cochés.
