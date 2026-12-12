@@ -1,0 +1,11 @@
+{
+  "spec": 0.9792,
+  "spec.schema": 1,
+  "spec.coverage": 0.9583,
+  "plan": 0.9757,
+  "plan.graph": 1,
+  "plan.criteria": 1,
+  "plan.size": 1,
+  "plan.risk": 0.9028,
+  "rules": 1
+}

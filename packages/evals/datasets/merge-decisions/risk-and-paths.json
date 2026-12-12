@@ -1,0 +1,156 @@
+[
+  {
+    "name": "Workflow CI modifié",
+    "policy": {
+      "autoMerge": {
+        "enabled": true,
+        "levels": ["low"]
+      }
+    },
+    "projectStatus": "active",
+    "consumedMicroUsd": 0,
+    "pullRequest": {
+      "ticketRisk": "low",
+      "checks": "success",
+      "baseBranchProtected": true,
+      "changedFiles": [".github/workflows/ci.yml"],
+      "changedLines": 80
+    },
+    "expected": {
+      "decision": "needs_human",
+      "blockers": ["forbidden_path", "risk_not_allowed"]
+    }
+  },
+  {
+    "name": "Migration modifiée",
+    "policy": {
+      "autoMerge": {
+        "enabled": true,
+        "levels": ["low"]
+      }
+    },
+    "projectStatus": "active",
+    "consumedMicroUsd": 0,
+    "pullRequest": {
+      "ticketRisk": "low",
+      "checks": "success",
+      "baseBranchProtected": true,
+      "changedFiles": ["packages/db/migrations/0003.sql"],
+      "changedLines": 80
+    },
+    "expected": {
+      "decision": "needs_human",
+      "blockers": ["forbidden_path", "risk_not_allowed"]
+    }
+  },
+  {
+    "name": "Fichier .env modifié",
+    "policy": {
+      "autoMerge": {
+        "enabled": true,
+        "levels": ["low"]
+      }
+    },
+    "projectStatus": "active",
+    "consumedMicroUsd": 0,
+    "pullRequest": {
+      "ticketRisk": "low",
+      "checks": "success",
+      "baseBranchProtected": true,
+      "changedFiles": ["apps/web/.env.local"],
+      "changedLines": 80
+    },
+    "expected": {
+      "decision": "needs_human",
+      "blockers": ["forbidden_path", "risk_not_allowed"]
+    }
+  },
+  {
+    "name": "Ticket à risque moyen",
+    "policy": {
+      "autoMerge": {
+        "enabled": true,
+        "levels": ["low"]
+      }
+    },
+    "projectStatus": "active",
+    "consumedMicroUsd": 0,
+    "pullRequest": {
+      "ticketRisk": "medium",
+      "checks": "success",
+      "baseBranchProtected": true,
+      "changedFiles": ["src/feature.ts"],
+      "changedLines": 80
+    },
+    "expected": {
+      "decision": "needs_human",
+      "blockers": ["risk_not_allowed"]
+    }
+  },
+  {
+    "name": "PR de plus de 400 lignes",
+    "policy": {
+      "autoMerge": {
+        "enabled": true,
+        "levels": ["low"]
+      }
+    },
+    "projectStatus": "active",
+    "consumedMicroUsd": 0,
+    "pullRequest": {
+      "ticketRisk": "low",
+      "checks": "success",
+      "baseBranchProtected": true,
+      "changedFiles": ["src/feature.ts"],
+      "changedLines": 650
+    },
+    "expected": {
+      "decision": "needs_human",
+      "blockers": ["risk_not_allowed"]
+    }
+  },
+  {
+    "name": "Risque moyen autorisé par la politique",
+    "policy": {
+      "autoMerge": {
+        "enabled": true,
+        "levels": ["low", "medium"]
+      }
+    },
+    "projectStatus": "active",
+    "consumedMicroUsd": 0,
+    "pullRequest": {
+      "ticketRisk": "medium",
+      "checks": "success",
+      "baseBranchProtected": true,
+      "changedFiles": ["src/feature.ts"],
+      "changedLines": 80
+    },
+    "expected": {
+      "decision": "auto_merge",
+      "blockers": []
+    }
+  },
+  {
+    "name": "Ticket à risque élevé, même avec medium autorisé",
+    "policy": {
+      "autoMerge": {
+        "enabled": true,
+        "levels": ["low", "medium"]
+      }
+    },
+    "projectStatus": "active",
+    "consumedMicroUsd": 0,
+    "pullRequest": {
+      "ticketRisk": "high",
+      "checks": "success",
+      "baseBranchProtected": true,
+      "changedFiles": ["src/feature.ts"],
+      "changedLines": 80
+    },
+    "expected": {
+      "decision": "needs_human",
+      "blockers": ["risk_not_allowed"]
+    }
+  }
+]

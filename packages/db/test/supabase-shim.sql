@@ -21,7 +21,8 @@ CREATE SCHEMA auth;
 
 CREATE TABLE auth.users (
   id uuid PRIMARY KEY,
-  email text
+  email text,
+  raw_user_meta_data jsonb
 );
 
 -- Même implémentation que Supabase : l'identifiant vient des claims du JWT.

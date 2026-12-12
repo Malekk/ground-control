@@ -1,0 +1,151 @@
+[
+  {
+    "name": "PR sûre : merge automatique",
+    "policy": {
+      "autoMerge": {
+        "enabled": true,
+        "levels": ["low"]
+      }
+    },
+    "projectStatus": "active",
+    "consumedMicroUsd": 0,
+    "pullRequest": {
+      "ticketRisk": "low",
+      "checks": "success",
+      "baseBranchProtected": true,
+      "changedFiles": ["src/feature.ts"],
+      "changedLines": 80
+    },
+    "expected": {
+      "decision": "auto_merge",
+      "blockers": []
+    }
+  },
+  {
+    "name": "Merge auto désactivé par défaut",
+    "policy": {},
+    "projectStatus": "active",
+    "consumedMicroUsd": 0,
+    "pullRequest": {
+      "ticketRisk": "low",
+      "checks": "success",
+      "baseBranchProtected": true,
+      "changedFiles": ["src/feature.ts"],
+      "changedLines": 80
+    },
+    "expected": {
+      "decision": "needs_human",
+      "blockers": ["auto_merge_disabled"]
+    }
+  },
+  {
+    "name": "Projet en pause",
+    "policy": {
+      "autoMerge": {
+        "enabled": true,
+        "levels": ["low"]
+      }
+    },
+    "projectStatus": "paused",
+    "consumedMicroUsd": 0,
+    "pullRequest": {
+      "ticketRisk": "low",
+      "checks": "success",
+      "baseBranchProtected": true,
+      "changedFiles": ["src/feature.ts"],
+      "changedLines": 80
+    },
+    "expected": {
+      "decision": "needs_human",
+      "blockers": ["project_paused"]
+    }
+  },
+  {
+    "name": "Budget atteint",
+    "policy": {
+      "autoMerge": {
+        "enabled": true,
+        "levels": ["low"]
+      }
+    },
+    "projectStatus": "active",
+    "consumedMicroUsd": 20000000,
+    "pullRequest": {
+      "ticketRisk": "low",
+      "checks": "success",
+      "baseBranchProtected": true,
+      "changedFiles": ["src/feature.ts"],
+      "changedLines": 80
+    },
+    "expected": {
+      "decision": "needs_human",
+      "blockers": ["budget_exceeded"]
+    }
+  },
+  {
+    "name": "CI rouge",
+    "policy": {
+      "autoMerge": {
+        "enabled": true,
+        "levels": ["low"]
+      }
+    },
+    "projectStatus": "active",
+    "consumedMicroUsd": 0,
+    "pullRequest": {
+      "ticketRisk": "low",
+      "checks": "failure",
+      "baseBranchProtected": true,
+      "changedFiles": ["src/feature.ts"],
+      "changedLines": 80
+    },
+    "expected": {
+      "decision": "needs_human",
+      "blockers": ["ci_not_green"]
+    }
+  },
+  {
+    "name": "CI en cours",
+    "policy": {
+      "autoMerge": {
+        "enabled": true,
+        "levels": ["low"]
+      }
+    },
+    "projectStatus": "active",
+    "consumedMicroUsd": 0,
+    "pullRequest": {
+      "ticketRisk": "low",
+      "checks": "pending",
+      "baseBranchProtected": true,
+      "changedFiles": ["src/feature.ts"],
+      "changedLines": 80
+    },
+    "expected": {
+      "decision": "needs_human",
+      "blockers": ["ci_not_green"]
+    }
+  },
+  {
+    "name": "Branche non protégée",
+    "policy": {
+      "autoMerge": {
+        "enabled": true,
+        "levels": ["low"]
+      }
+    },
+    "projectStatus": "active",
+    "consumedMicroUsd": 0,
+    "pullRequest": {
+      "ticketRisk": "low",
+      "checks": "success",
+      "baseBranchProtected": false,
+      "changedFiles": ["src/feature.ts"],
+      "changedLines": 80
+    },
+    "expected": {
+      "decision": "needs_human",
+      "blockers": ["branch_not_protected"]
+    }
+  }
+]

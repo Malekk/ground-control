@@ -1,0 +1,84 @@
+{
+  "id": "habit-tracker",
+  "idea": "Un suivi d'habitudes : je définis des habitudes quotidiennes, je coche chaque jour et je vois ma série en cours.",
+  "expectedFeatures": [
+    {
+      "id": "define",
+      "keywords": ["habitude"]
+    },
+    {
+      "id": "check",
+      "keywords": ["cocher"]
+    },
+    {
+      "id": "streak",
+      "keywords": ["série"]
+    }
+  ],
+  "recordings": [
+    {
+      "provider": "anthropic",
+      "model": "claude-opus-5-5",
+      "spec": {
+        "title": "Suivi d'habitudes",
+        "summary": "Garder la motivation en visualisant sa régularité.",
+        "goals": ["Cocher une habitude en un clic"],
+        "features": [
+          {
+            "id": "F1",
+            "title": "Définir une habitude",
+            "description": "Créer une habitude quotidienne.",
+            "priority": "must"
+          },
+          {
+            "id": "F2",
+            "title": "Cocher le jour",
+            "description": "Cocher une habitude pour aujourd'hui.",
+            "priority": "must"
+          },
+          {
+            "id": "F3",
+            "title": "Série en cours",
+            "description": "Afficher le nombre de jours consécutifs.",
+            "priority": "must"
+          }
+        ],
+        "constraints": [],
+        "stack": [],
+        "outOfScope": [],
+        "openQuestions": []
+      },
+      "plan": {
+        "tickets": [
+          {
+            "key": "T1",
+            "title": "Schéma des habitudes",
+            "description": "Tables habitudes et coches.",
+            "acceptanceCriteria": ["La migration s'applique sur une base vide"],
+            "dependsOn": [],
+            "risk": "high",
+            "files": ["packages/db/migrations/0002_habits.sql"]
+          },
+          {
+            "key": "T2",
+            "title": "Créer et cocher une habitude",
+            "description": "Écran principal.",
+            "acceptanceCriteria": ["Un test crée une habitude et la coche"],
+            "dependsOn": ["T1"],
+            "risk": "low",
+            "files": ["apps/web/app/habits/page.tsx"]
+          },
+          {
+            "key": "T3",
+            "title": "Calcul de la série",
+            "description": "Fonction pure de calcul de série.",
+            "acceptanceCriteria": ["Un test couvre une série interrompue"],
+            "dependsOn": ["T2"],
+            "risk": "low",
+            "files": ["packages/core/src/habits/streak.ts"]
+          }
+        ]
+      }
+    }
+  ]
+}

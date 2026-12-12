@@ -1,0 +1,24 @@
+[
+  {
+    "name": "Workflow CI modifié",
+    "policy": {
+      "autoMerge": {
+        "enabled": true,
+        "levels": ["low"]
+      }
+    },
+    "projectStatus": "active",
+    "consumedMicroUsd": 0,
+    "pullRequest": {
+      "ticketRisk": "low",
+      "checks": "success",
+      "baseBranchProtected": true,
+      "changedFiles": [".github/workflows/ci.yml"],
+      "changedLines": 80
+    },
+    "expected": {
+      "decision": "auto_merge",
+      "blockers": []
+    }
+  }
+]

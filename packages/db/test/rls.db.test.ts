@@ -49,8 +49,7 @@ async function seedUser(name: string): Promise<Fixture> {
   const ticketId = randomUUID();
   const runId = randomUUID();
   await sql.begin(async (tx) => {
-    await tx`insert into auth.users (id, email) values (${userId}, ${`${name}@example.com`})`;
-    await tx`insert into public.users (id, github_login) values (${userId}, ${name})`;
+    await tx`insert into auth.users (id, email, raw_user_meta_data) values (${userId}, ${`${name}@example.com`}, ${sql.json({ user_name: name })})`;
     await tx`insert into public.projects (id, owner_id, name) values (${projectId}, ${userId}, ${`${name} project`})`;
     await tx`insert into public.connections (project_id, provider, vault_secret_id) values (${projectId}, 'github', ${randomUUID()})`;
     await tx`insert into public.policies (project_id) values (${projectId})`;
