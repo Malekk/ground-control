@@ -138,7 +138,7 @@ describe("row level security", () => {
 
   it("lets a user manage rows of their own project", async () => {
     const count = await asUser(alice.userId, async (tx) => {
-      await tx`insert into public.specs (project_id, title) values (${alice.projectId}, 'New spec')`;
+      await tx`insert into public.specs (project_id, title, version) values (${alice.projectId}, 'New spec', 2)`;
       const updated =
         await tx`update public.tickets set status = 'done' where id = ${alice.ticketId}`;
       return updated.count;
