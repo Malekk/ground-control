@@ -8,6 +8,7 @@ export * from "./domain/run.js";
 export * from "./domain/secret-value.js";
 export * from "./domain/spec.js";
 export * from "./domain/ticket.js";
+export * from "./planning/index.js";
 export * from "./ports/deploy-provider.js";
 export * from "./ports/event-log.js";
 export * from "./ports/git-provider.js";
