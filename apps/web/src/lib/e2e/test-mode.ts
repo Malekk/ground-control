@@ -8,12 +8,26 @@ export type E2ETestModeError = { code: "e2e_mode_in_production"; message: string
 
 type ModeEnv = Record<string, string | undefined>;
 
+/**
+ * Environnement déployé ou build de production : le mode e2e y est interdit. Une préproduction Vercel est
+ * publique, elle brancherait la fausse authentification. Les e2e tournent avec `next dev`.
+ */
+function forbiddenEnvironment(env: ModeEnv): string | null {
+  if (env.VERCEL !== undefined && env.VERCEL !== "") return "VERCEL est défini";
+  if (env.VERCEL_ENV === "production" || env.VERCEL_ENV === "preview") {
+    return `VERCEL_ENV=${env.VERCEL_ENV}`;
+  }
+  if (env.NODE_ENV === "production") return "NODE_ENV=production";
+  return null;
+}
+
 export function resolveE2ETestMode(env: ModeEnv): Result<boolean, E2ETestModeError> {
   const enabled = env.E2E_TEST_MODE === "1";
-  if (enabled && env.VERCEL_ENV === "production") {
+  const forbidden = enabled ? forbiddenEnvironment(env) : null;
+  if (forbidden) {
     return err({
       code: "e2e_mode_in_production",
-      message: "E2E_TEST_MODE=1 est interdit en production (VERCEL_ENV=production).",
+      message: `E2E_TEST_MODE=1 est interdit hors développement local (${forbidden}).`,
     });
   }
   return ok(enabled);
