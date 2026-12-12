@@ -74,6 +74,12 @@ export type GenerateObjectResponse<T> = {
   usage: LLMUsage;
 };
 
+/** Flux de texte d'un appel en streaming, suivi du résultat complet (jetons et coût). */
+export type LLMTextStream = {
+  textStream: AsyncIterable<string>;
+  result: Promise<Result<GenerateTextResponse, ProviderError>>;
+};
+
 /**
  * Port vers un modèle de langage. Une instance est liée à un fournisseur et un modèle.
  * Une sortie qui ne respecte pas le schéma donne une erreur `invalid_response`.
@@ -84,4 +90,6 @@ export interface LLMProvider {
   generateObject<T>(
     request: GenerateObjectRequest<T>,
   ): Promise<Result<GenerateObjectResponse<T>, ProviderError>>;
+  /** Streaming du texte (écran de chat). Facultatif : un adaptateur peut ne pas le proposer. */
+  streamText?(request: GenerateTextRequest): Result<LLMTextStream, ProviderError>;
 }
