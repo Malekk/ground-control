@@ -1,6 +1,6 @@
-import type { ProviderError } from "../domain/provider-error.js";
-import type { Spec } from "../domain/spec.js";
-import type { Result } from "../result.js";
+import type { ProviderError } from "../domain/provider-error";
+import type { Spec } from "../domain/spec";
+import type { Result } from "../result";
 
 /** Nouvelle version de spec, toujours créée en brouillon (D-008). */
 export type NewSpecVersion = Pick<Spec, "projectId" | "version" | "title" | "content">;

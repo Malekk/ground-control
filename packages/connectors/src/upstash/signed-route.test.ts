@@ -1,7 +1,7 @@
 import { createHash, createHmac } from "node:crypto";
 import { Receiver } from "@upstash/qstash";
 import { describe, expect, it, vi } from "vitest";
-import { createSignedRoute } from "./signed-route.js";
+import { createSignedRoute } from "./signed-route";
 
 const CURRENT_KEY = "sig_current_test_key";
 const NEXT_KEY = "sig_next_test_key";

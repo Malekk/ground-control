@@ -1,7 +1,7 @@
 import { index, integer, jsonb, pgEnum, pgTable, text, unique, uuid } from "drizzle-orm/pg-core";
-import { createdAt, id, updatedAt } from "./columns.js";
-import { projectOwnerPolicy } from "./project-scoped.js";
-import { projects } from "./projects.js";
+import { createdAt, id, updatedAt } from "./columns";
+import { projectOwnerPolicy } from "./project-scoped";
+import { projects } from "./projects";
 
 export const specStatus = pgEnum("spec_status", ["draft", "approved", "archived"]);
 

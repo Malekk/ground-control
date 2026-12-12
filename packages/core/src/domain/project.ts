@@ -1,6 +1,6 @@
 import { z } from "zod";
-import { llmProviderNameSchema } from "../ports/llm-provider.js";
-import { idSchema, repositoryFullNameSchema } from "./common.js";
+import { llmProviderNameSchema } from "../ports/llm-provider";
+import { idSchema, repositoryFullNameSchema } from "./common";
 
 /** Projet actif ou en pause (bouton d'arrêt, D-018). */
 export const projectStatusSchema = z.enum(["active", "paused"]);

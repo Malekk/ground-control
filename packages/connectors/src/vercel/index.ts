@@ -1,1 +1,1 @@
-export * from "./vercel-deploy-provider.js";
+export * from "./vercel-deploy-provider";

@@ -1,6 +1,6 @@
-import type { Project } from "../domain/project.js";
-import type { ProviderError } from "../domain/provider-error.js";
-import type { Result } from "../result.js";
+import type { Project } from "../domain/project";
+import type { ProviderError } from "../domain/provider-error";
+import type { Result } from "../result";
 
 /** Port vers le stockage des projets (table `projects`, D-032). Méthodes ajoutées au besoin des tickets. */
 export interface ProjectRepository {

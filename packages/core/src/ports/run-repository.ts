@@ -1,6 +1,6 @@
-import type { ProviderError } from "../domain/provider-error.js";
-import type { Run } from "../domain/run.js";
-import type { Result } from "../result.js";
+import type { ProviderError } from "../domain/provider-error";
+import type { Run } from "../domain/run";
+import type { Result } from "../result";
 
 /** Port vers le stockage des exécutions (table `runs`, D-032). Méthodes ajoutées au besoin des tickets. */
 export interface RunRepository {

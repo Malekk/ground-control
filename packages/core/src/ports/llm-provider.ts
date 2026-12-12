@@ -1,6 +1,6 @@
 import { z } from "zod";
-import type { ProviderError } from "../domain/provider-error.js";
-import type { Result } from "../result.js";
+import type { ProviderError } from "../domain/provider-error";
+import type { Result } from "../result";
 
 export const llmProviderNameSchema = z.enum(["anthropic", "openai", "deepseek"]);
 export type LLMProviderName = z.infer<typeof llmProviderNameSchema>;

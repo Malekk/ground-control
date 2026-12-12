@@ -1,6 +1,6 @@
-import type { Ticket } from "../domain/ticket.js";
-import { renderTicketBody } from "./create-tickets.js";
-import type { ValidatedPlan } from "./validate-plan.js";
+import type { Ticket } from "../domain/ticket";
+import { renderTicketBody } from "./create-tickets";
+import type { ValidatedPlan } from "./validate-plan";
 
 /** Ligne `tickets` d'un plan brouillon : pas encore créée chez le fournisseur (D-009). */
 export type DraftTicket = Pick<

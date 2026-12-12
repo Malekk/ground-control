@@ -1,8 +1,8 @@
-export { connectionProvider, connections } from "./connections.js";
-export { eventActorType, events } from "./events.js";
-export { policies } from "./policies.js";
-export { llmProvider, projectStatus, projects } from "./projects.js";
-export { runStatus, runs } from "./runs.js";
-export { specStatus, specs } from "./specs.js";
-export { riskLevel, ticketStatus, tickets } from "./tickets.js";
-export { users } from "./users.js";
+export { connectionProvider, connections } from "./connections";
+export { eventActorType, events } from "./events";
+export { policies } from "./policies";
+export { llmProvider, projectStatus, projects } from "./projects";
+export { runStatus, runs } from "./runs";
+export { specStatus, specs } from "./specs";
+export { riskLevel, ticketStatus, tickets } from "./tickets";
+export { users } from "./users";

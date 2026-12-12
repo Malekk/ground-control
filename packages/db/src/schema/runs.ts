@@ -10,10 +10,10 @@ import {
   timestamp,
   uuid,
 } from "drizzle-orm/pg-core";
-import { createdAt, id, updatedAt } from "./columns.js";
-import { projectOwnerPolicy } from "./project-scoped.js";
-import { projects } from "./projects.js";
-import { tickets } from "./tickets.js";
+import { createdAt, id, updatedAt } from "./columns";
+import { projectOwnerPolicy } from "./project-scoped";
+import { projects } from "./projects";
+import { tickets } from "./tickets";
 
 export const runStatus = pgEnum("run_status", [
   "queued",

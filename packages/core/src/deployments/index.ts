@@ -1,1 +1,1 @@
-export * from "./track-deployment.js";
+export * from "./track-deployment";

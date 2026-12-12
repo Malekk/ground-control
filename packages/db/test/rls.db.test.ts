@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import type postgres from "postgres";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { connect } from "./database.js";
+import { connect } from "./database";
 
 const sql = connect();
 afterAll(() => sql.end());

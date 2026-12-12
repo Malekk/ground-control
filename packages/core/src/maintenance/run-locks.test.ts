@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { lockKeys } from "../ports/lock-provider.js";
-import { FakeLockProvider } from "../testing/fake-lock-provider.js";
-import { acquireRunLocks, releaseRunLocks } from "./run-locks.js";
+import { lockKeys } from "../ports/lock-provider";
+import { FakeLockProvider } from "../testing/fake-lock-provider";
+import { acquireRunLocks, releaseRunLocks } from "./run-locks";
 
 const target = { projectId: "p1", ticketId: "t1" };
 

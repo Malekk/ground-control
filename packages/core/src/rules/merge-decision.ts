@@ -1,10 +1,10 @@
-import type { MicroUsd, RiskLevel } from "../domain/common.js";
-import type { ProjectPolicy } from "../domain/policy.js";
-import type { Project } from "../domain/project.js";
-import type { ChecksStatus } from "../ports/git-provider.js";
-import { checkBudget } from "./budget.js";
-import { findMatchingPaths } from "./glob.js";
-import { effectiveRisk, type PullRequestFootprint } from "./risk.js";
+import type { MicroUsd, RiskLevel } from "../domain/common";
+import type { ProjectPolicy } from "../domain/policy";
+import type { Project } from "../domain/project";
+import type { ChecksStatus } from "../ports/git-provider";
+import { checkBudget } from "./budget";
+import { findMatchingPaths } from "./glob";
+import { effectiveRisk, type PullRequestFootprint } from "./risk";
 
 /** Raisons stables d'une attente de validation humaine (D-011). */
 export type MergeBlocker =

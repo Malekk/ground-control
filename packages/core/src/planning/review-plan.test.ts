@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { plannedTicket } from "./fixtures.test-helpers.js";
-import { approvePlan, removePlannedTicket, updatePlannedTicket } from "./review-plan.js";
-import { type ValidatedPlan, validatePlan } from "./validate-plan.js";
+import { plannedTicket } from "./fixtures.test-helpers";
+import { approvePlan, removePlannedTicket, updatePlannedTicket } from "./review-plan";
+import { type ValidatedPlan, validatePlan } from "./validate-plan";
 
 const basePlan = (): ValidatedPlan => {
   const result = validatePlan({ tickets: [plannedTicket("T1"), plannedTicket("T2", ["T1"])] });

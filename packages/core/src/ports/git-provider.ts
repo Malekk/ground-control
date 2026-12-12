@@ -1,6 +1,6 @@
 import { z } from "zod";
-import type { ProviderError } from "../domain/provider-error.js";
-import type { Result } from "../result.js";
+import type { ProviderError } from "../domain/provider-error";
+import type { Result } from "../result";
 
 export const pullRequestStateSchema = z.enum(["open", "closed", "merged"]);
 export type PullRequestState = z.infer<typeof pullRequestStateSchema>;

@@ -1,11 +1,11 @@
-import type { ProviderError } from "../domain/provider-error.js";
+import type { ProviderError } from "../domain/provider-error";
 import {
   type Lock,
   type LockProvider,
   lockKeys,
   RUN_LOCK_TTL_SECONDS,
-} from "../ports/lock-provider.js";
-import { err, ok, type Result } from "../result.js";
+} from "../ports/lock-provider";
+import { err, ok, type Result } from "../result";
 
 export type RunLocks = { project: Lock; ticket: Lock };
 

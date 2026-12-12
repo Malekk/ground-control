@@ -1,5 +1,5 @@
-import type { ProviderError } from "../domain/provider-error.js";
-import type { Result } from "../result.js";
+import type { ProviderError } from "../domain/provider-error";
+import type { Result } from "../result";
 
 /** Verrou détenu : le jeton identifie le détenteur, seul lui peut le libérer. */
 export type Lock = { key: string; token: string };

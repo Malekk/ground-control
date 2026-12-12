@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import type { Deployment } from "../ports/deploy-provider.js";
-import { FakeDeployProvider } from "./fake-deploy-provider.js";
+import type { Deployment } from "../ports/deploy-provider";
+import { FakeDeployProvider } from "./fake-deploy-provider";
 
 const deployment = (overrides: Partial<Deployment> = {}): Deployment => ({
   id: "dpl_1",

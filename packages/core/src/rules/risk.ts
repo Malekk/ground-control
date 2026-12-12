@@ -1,5 +1,5 @@
-import type { RiskLevel } from "../domain/common.js";
-import { findMatchingPaths } from "./glob.js";
+import type { RiskLevel } from "../domain/common";
+import { findMatchingPaths } from "./glob";
 
 /** Au-delà de ce nombre de lignes modifiées, une PR est au moins `medium` (D-010). */
 export const LARGE_PULL_REQUEST_LINES = 400;

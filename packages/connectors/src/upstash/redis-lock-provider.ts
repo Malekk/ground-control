@@ -6,7 +6,7 @@ import {
   type ProviderError,
   type Result,
 } from "@ground-control/core";
-import { upstashUnavailable } from "./errors.js";
+import { upstashUnavailable } from "./errors";
 
 /** Sous-ensemble du client `@upstash/redis` utilisé ici (injecté, factice en test). */
 export type RedisCommands = {

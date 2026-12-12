@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { FakeLockProvider } from "./fake-lock-provider.js";
-import { FakeRateLimiter } from "./fake-rate-limiter.js";
-import { FakeScheduler } from "./fake-scheduler.js";
+import { FakeLockProvider } from "./fake-lock-provider";
+import { FakeRateLimiter } from "./fake-rate-limiter";
+import { FakeScheduler } from "./fake-scheduler";
 
 describe("FakeLockProvider", () => {
   it("expires locks and only releases with the right token", async () => {

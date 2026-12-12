@@ -1,9 +1,9 @@
 import { readFileSync } from "node:fs";
 import { beforeAll, describe, expect, it } from "vitest";
-import { type Baseline, baselineSchema, findRegressions, formatScoreTable } from "./baseline.js";
-import { type Datasets, loadDatasets } from "./datasets.js";
-import { BASELINE_FILE, DATASETS_DIR } from "./paths.js";
-import { type EvalReport, runEvals } from "./run-evals.js";
+import { type Baseline, baselineSchema, findRegressions, formatScoreTable } from "./baseline";
+import { type Datasets, loadDatasets } from "./datasets";
+import { BASELINE_FILE, DATASETS_DIR } from "./paths";
+import { type EvalReport, runEvals } from "./run-evals";
 
 /**
  * Évals hors ligne sur les jeux de référence. Pour mettre à jour la référence après une

@@ -1,9 +1,5 @@
 import { describe, expect, it } from "vitest";
-import {
-  RELEASE_LOCK_SCRIPT,
-  type RedisCommands,
-  RedisLockProvider,
-} from "./redis-lock-provider.js";
+import { RELEASE_LOCK_SCRIPT, type RedisCommands, RedisLockProvider } from "./redis-lock-provider";
 
 /** Redis en mémoire qui émule SET NX EX et le script de libération. */
 class InMemoryRedis implements RedisCommands {

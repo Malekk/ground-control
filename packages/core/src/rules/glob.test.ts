@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { DEFAULT_FORBIDDEN_PATHS } from "../domain/policy.js";
-import { findMatchingPaths, matchesGlob } from "./glob.js";
+import { DEFAULT_FORBIDDEN_PATHS } from "../domain/policy";
+import { findMatchingPaths, matchesGlob } from "./glob";
 
 describe("matchesGlob", () => {
   it.each([

@@ -2,7 +2,7 @@ import {
   QSTASH_SIGNATURE_HEADER,
   type QStashSignatureVerifier,
   verifyQStashSignature,
-} from "./qstash-signature.js";
+} from "./qstash-signature";
 
 export type SignedRouteHandler = (body: unknown) => Promise<Response>;
 

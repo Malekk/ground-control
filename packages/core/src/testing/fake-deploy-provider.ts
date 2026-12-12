@@ -1,10 +1,6 @@
-import { type ProviderError, providerError } from "../domain/provider-error.js";
-import type {
-  Deployment,
-  DeploymentEnvironment,
-  DeployProvider,
-} from "../ports/deploy-provider.js";
-import { err, ok, type Result } from "../result.js";
+import { type ProviderError, providerError } from "../domain/provider-error";
+import type { Deployment, DeploymentEnvironment, DeployProvider } from "../ports/deploy-provider";
+import { err, ok, type Result } from "../result";
 
 /** Implémentation en mémoire de `DeployProvider`, pour les tests. */
 export class FakeDeployProvider implements DeployProvider {

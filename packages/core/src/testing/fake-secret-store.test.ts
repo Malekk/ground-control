@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { SecretValue } from "../domain/secret-value.js";
-import { FakeSecretStore } from "./fake-secret-store.js";
+import { SecretValue } from "../domain/secret-value";
+import { FakeSecretStore } from "./fake-secret-store";
 
 describe("FakeSecretStore", () => {
   it("stores a secret and returns it by reference", async () => {

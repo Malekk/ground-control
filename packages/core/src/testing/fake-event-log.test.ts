@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import type { NewEvent } from "../domain/event.js";
-import { FakeEventLog } from "./fake-event-log.js";
+import type { NewEvent } from "../domain/event";
+import { FakeEventLog } from "./fake-event-log";
 
 const projectId = "7f0f9c4e-2a3b-4c5d-8e9f-0a1b2c3d4e5f";
 const otherProjectId = "8f0f9c4e-2a3b-4c5d-8e9f-0a1b2c3d4e5f";

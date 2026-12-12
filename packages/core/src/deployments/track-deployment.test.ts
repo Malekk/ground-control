@@ -1,14 +1,14 @@
 import { describe, expect, it } from "vitest";
-import type { Deployment } from "../ports/deploy-provider.js";
-import { FakeDeployProvider } from "../testing/fake-deploy-provider.js";
-import { FakeEventLog } from "../testing/fake-event-log.js";
-import { FakeScheduler } from "../testing/fake-scheduler.js";
+import type { Deployment } from "../ports/deploy-provider";
+import { FakeDeployProvider } from "../testing/fake-deploy-provider";
+import { FakeEventLog } from "../testing/fake-event-log";
+import { FakeScheduler } from "../testing/fake-scheduler";
 import {
   DEPLOY_POLL_PATH,
   type DeployPollMessage,
   pollDeployment,
   startDeployTracking,
-} from "./track-deployment.js";
+} from "./track-deployment";
 
 const projectId = "7f0f9c4e-2a3b-4c5d-8e9f-0a1b2c3d4e5f";
 const mergedAt = new Date("2026-12-12T10:00:00Z");

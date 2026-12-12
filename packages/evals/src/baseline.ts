@@ -1,5 +1,5 @@
 import { z } from "zod";
-import type { EvalReport, Scores } from "./run-evals.js";
+import type { EvalReport, Scores } from "./run-evals";
 
 /** Baisse tolérée par rapport à la référence (D-027). */
 export const MAX_SCORE_DROP = 0.02;

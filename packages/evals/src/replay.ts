@@ -1,7 +1,7 @@
 import type { LLMProvider } from "@ground-control/core";
 import { FakeLLMProvider } from "@ground-control/core/testing";
 import { z } from "zod";
-import type { IdeaCase, Recording } from "./datasets.js";
+import type { IdeaCase, Recording } from "./datasets";
 
 export type ReplayedOutputs = { spec: unknown; plan: unknown };
 

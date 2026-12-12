@@ -1,5 +1,5 @@
-import type { ProviderError } from "../domain/provider-error.js";
-import type { Result } from "../result.js";
+import type { ProviderError } from "../domain/provider-error";
+import type { Result } from "../result";
 
 /** Limite des appels IA : 30 par minute et par utilisateur (D-025). */
 export const LLM_RATE_LIMIT = { limit: 30, windowSeconds: 60 } as const;

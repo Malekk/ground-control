@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { toDraftTickets } from "./draft-tickets.js";
-import { plannedTicket } from "./fixtures.test-helpers.js";
-import { validatePlan } from "./validate-plan.js";
+import { toDraftTickets } from "./draft-tickets";
+import { plannedTicket } from "./fixtures.test-helpers";
+import { validatePlan } from "./validate-plan";
 
 describe("toDraftTickets", () => {
   it("produces draft rows without external id, in execution order", () => {

@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { FakeEventLog } from "../testing/fake-event-log.js";
-import { FakeProjectRepository } from "../testing/fake-project-repository.js";
-import { FakeRunRepository } from "../testing/fake-run-repository.js";
-import { buildProject, buildRun, PROJECT_ID } from "./builders.test-helpers.js";
-import { runDailyMaintenance } from "./daily-maintenance.js";
+import { FakeEventLog } from "../testing/fake-event-log";
+import { FakeProjectRepository } from "../testing/fake-project-repository";
+import { FakeRunRepository } from "../testing/fake-run-repository";
+import { buildProject, buildRun, PROJECT_ID } from "./builders.test-helpers";
+import { runDailyMaintenance } from "./daily-maintenance";
 
 const now = new Date("2026-12-12T06:00:00Z");
 const hoursAgo = (hours: number) => new Date(now.getTime() - hours * 3_600_000);

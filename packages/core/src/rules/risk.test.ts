@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { DEFAULT_FORBIDDEN_PATHS } from "../domain/policy.js";
-import { effectiveRisk, maxRisk } from "./risk.js";
+import { DEFAULT_FORBIDDEN_PATHS } from "../domain/policy";
+import { effectiveRisk, maxRisk } from "./risk";
 
 describe("effectiveRisk", () => {
   const small = { changedFiles: ["src/a.ts"], changedLines: 120 };

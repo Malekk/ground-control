@@ -1,6 +1,6 @@
-import type { ProviderError } from "../domain/provider-error.js";
-import type { Lock, LockProvider } from "../ports/lock-provider.js";
-import { ok, type Result } from "../result.js";
+import type { ProviderError } from "../domain/provider-error";
+import type { Lock, LockProvider } from "../ports/lock-provider";
+import { ok, type Result } from "../result";
 
 /** Verrous en mémoire avec expiration, pour les tests. Atomique comme `SET NX`. */
 export class FakeLockProvider implements LockProvider {

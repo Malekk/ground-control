@@ -29,6 +29,20 @@
       "when": 1797110329688,
       "tag": "0003_auth_user_profile",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797111105048,
+      "tag": "0004_connection_secret_hint",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1797111105525,
+      "tag": "0005_vault_connection_functions",
+      "breakpoints": true
     }
   ]
 }

@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { idSchema } from "./common.js";
+import { idSchema } from "./common";
 
 /** Chemins interdits par défaut (D-012). Glob limité à `*` et `**`. */
 export const DEFAULT_FORBIDDEN_PATHS = [

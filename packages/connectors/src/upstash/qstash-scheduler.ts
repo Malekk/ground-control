@@ -10,7 +10,7 @@ import {
   scheduleRequestSchema,
 } from "@ground-control/core";
 import { z } from "zod";
-import { upstashUnavailable } from "./errors.js";
+import { upstashUnavailable } from "./errors";
 
 /** Sous-ensemble du client `@upstash/qstash` utilisé ici (injecté, factice en test). */
 export type QStashPublisher = {

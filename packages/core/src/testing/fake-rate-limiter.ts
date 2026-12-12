@@ -1,6 +1,6 @@
-import type { ProviderError } from "../domain/provider-error.js";
-import type { RateLimitDecision, RateLimiter } from "../ports/rate-limiter.js";
-import { ok, type Result } from "../result.js";
+import type { ProviderError } from "../domain/provider-error";
+import type { RateLimitDecision, RateLimiter } from "../ports/rate-limiter";
+import { ok, type Result } from "../result";
 
 /** Limiteur à fenêtre fixe en mémoire, pour les tests. */
 export class FakeRateLimiter implements RateLimiter {

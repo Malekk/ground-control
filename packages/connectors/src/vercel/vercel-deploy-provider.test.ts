@@ -2,7 +2,7 @@ import { SecretValue } from "@ground-control/core";
 import { describe, expect, it } from "vitest";
 import singleError from "./__fixtures__/get-deployment-error.json" with { type: "json" };
 import list from "./__fixtures__/list-deployments.json" with { type: "json" };
-import { VercelDeployProvider } from "./vercel-deploy-provider.js";
+import { VercelDeployProvider } from "./vercel-deploy-provider";
 
 type Call = { url: URL; authorization: string | null };
 

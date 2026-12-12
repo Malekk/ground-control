@@ -1,10 +1,10 @@
 import { Client, Receiver } from "@upstash/qstash";
 import { Redis } from "@upstash/redis";
 import { z } from "zod";
-import { QStashScheduler } from "./qstash-scheduler.js";
-import type { QStashSignatureVerifier } from "./qstash-signature.js";
-import { RedisLockProvider } from "./redis-lock-provider.js";
-import { RedisRateLimiter } from "./redis-rate-limiter.js";
+import { QStashScheduler } from "./qstash-scheduler";
+import type { QStashSignatureVerifier } from "./qstash-signature";
+import { RedisLockProvider } from "./redis-lock-provider";
+import { RedisRateLimiter } from "./redis-rate-limiter";
 
 /** Variables d'environnement Upstash (serveur uniquement, voir `.env.example`). */
 export const upstashEnvSchema = z.object({

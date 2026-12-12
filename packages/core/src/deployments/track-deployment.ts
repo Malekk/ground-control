@@ -1,11 +1,11 @@
 import { z } from "zod";
-import { idSchema } from "../domain/common.js";
-import type { ProviderError } from "../domain/provider-error.js";
-import type { DeploymentStatus, DeployProvider } from "../ports/deploy-provider.js";
-import { deploymentStatusSchema } from "../ports/deploy-provider.js";
-import type { EventLog } from "../ports/event-log.js";
-import type { Scheduler } from "../ports/scheduler.js";
-import { err, ok, type Result } from "../result.js";
+import { idSchema } from "../domain/common";
+import type { ProviderError } from "../domain/provider-error";
+import type { DeploymentStatus, DeployProvider } from "../ports/deploy-provider";
+import { deploymentStatusSchema } from "../ports/deploy-provider";
+import type { EventLog } from "../ports/event-log";
+import type { Scheduler } from "../ports/scheduler";
+import { err, ok, type Result } from "../result";
 
 /** Interrogation toutes les 60 s, 30 min au plus (D-024). */
 export const DEPLOY_POLL_INTERVAL_SECONDS = 60;

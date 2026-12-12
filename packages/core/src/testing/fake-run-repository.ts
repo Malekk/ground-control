@@ -1,7 +1,7 @@
-import { type ProviderError, providerError } from "../domain/provider-error.js";
-import type { Run } from "../domain/run.js";
-import type { RunRepository } from "../ports/run-repository.js";
-import { err, ok, type Result } from "../result.js";
+import { type ProviderError, providerError } from "../domain/provider-error";
+import type { Run } from "../domain/run";
+import type { RunRepository } from "../ports/run-repository";
+import { err, ok, type Result } from "../result";
 
 /** Stockage des exécutions en mémoire, pour les tests. */
 export class FakeRunRepository implements RunRepository {

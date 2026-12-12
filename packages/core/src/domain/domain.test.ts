@@ -1,14 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { usdToMicroUsd } from "./common.js";
-import { EVENT_TYPES, newEventSchema } from "./event.js";
+import { usdToMicroUsd } from "./common";
+import { EVENT_TYPES, newEventSchema } from "./event";
 import {
   DEFAULT_ALLOWED_COMMANDS,
   DEFAULT_FORBIDDEN_PATHS,
   defaultProjectPolicy,
   projectPolicySchema,
-} from "./policy.js";
-import { SecretValue } from "./secret-value.js";
-import { specContentSchema } from "./spec.js";
+} from "./policy";
+import { SecretValue } from "./secret-value";
+import { specContentSchema } from "./spec";
 
 const projectId = "7f0f9c4e-2a3b-4c5d-8e9f-0a1b2c3d4e5f";
 

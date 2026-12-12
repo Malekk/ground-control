@@ -1,14 +1,14 @@
 import { z } from "zod";
-import { idSchema } from "../domain/common.js";
+import { idSchema } from "../domain/common";
 import {
   actorTypeSchema,
   EVENT_TYPES,
   type Event,
   type EventType,
   type NewEvent,
-} from "../domain/event.js";
-import type { ProviderError } from "../domain/provider-error.js";
-import type { Result } from "../result.js";
+} from "../domain/event";
+import type { ProviderError } from "../domain/provider-error";
+import type { Result } from "../result";
 
 export const EVENT_QUERY_MAX_LIMIT = 500;
 

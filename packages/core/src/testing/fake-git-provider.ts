@@ -1,6 +1,6 @@
-import { type ProviderError, providerError } from "../domain/provider-error.js";
-import type { GitProvider, MergeMethod, MergeResult, PullRequest } from "../ports/git-provider.js";
-import { err, ok, type Result } from "../result.js";
+import { type ProviderError, providerError } from "../domain/provider-error";
+import type { GitProvider, MergeMethod, MergeResult, PullRequest } from "../ports/git-provider";
+import { err, ok, type Result } from "../result";
 
 export type FakeMergeCall = { number: number; method: MergeMethod };
 

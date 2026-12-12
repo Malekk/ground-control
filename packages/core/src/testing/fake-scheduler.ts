@@ -1,11 +1,11 @@
-import { type ProviderError, providerError } from "../domain/provider-error.js";
+import { type ProviderError, providerError } from "../domain/provider-error";
 import {
   type ScheduledMessage,
   type ScheduleRequest,
   type Scheduler,
   scheduleRequestSchema,
-} from "../ports/scheduler.js";
-import { err, ok, type Result } from "../result.js";
+} from "../ports/scheduler";
+import { err, ok, type Result } from "../result";
 
 export type FakeScheduledCall = {
   messageId: string;
