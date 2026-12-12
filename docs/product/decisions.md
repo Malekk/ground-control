@@ -405,6 +405,20 @@ Format : contexte, décision, conséquence. Les identifiants ne sont jamais réu
 - **Conséquence** : `core` reste sans dépendance externe ; les règles (merge, budget, arrêt) sont testées avec des
   fakes.
 
+### D-033 — Résolution des imports entre packages internes
+
+- **Contexte** : Turbopack (Next 16) ne résout pas les imports relatifs `./x.js` vers `./x.ts` dans les packages
+  internes, même avec `transpilePackages`. Tout import d'exécution de `@ground-control/core` depuis `apps/web`
+  casse donc le build, ce qui bloque #5, #8 et #9.
+- **Décision** : option (c). Dans tous les packages internes, les imports relatifs se font **sans extension**, avec
+  `moduleResolution: "Bundler"` (et `module: "ESNext"`). Pas d'étape de build ni de `dist` : les `exports`
+  pointent sur les sources `.ts` et les packages ne sont jamais publiés. `tsc --noEmit` reste le contrôle de types.
+  Le code des packages ne s'exécute qu'à travers un bundler ou un chargeur TypeScript (Next, Vitest, drizzle-kit).
+  Si un script doit lancer ce code directement, il passe par Vitest ou par un chargeur justifié dans sa PR,
+  jamais par Node seul. ADR 0004 porté par #5 (Dev B), qui convertit les imports existants.
+- **Conséquence** : un seul style d'import partout. Les imports `.js` existants sont convertis en une seule fois
+  dans #5.
+
 ## Comptes et configuration à faire par l'humain
 
 Rien de ceci ne peut être fait par les agents. Les variables vont dans `.env` (local, jamais committé) et dans les
