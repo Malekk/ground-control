@@ -14,6 +14,8 @@ export * from "./ports/event-log.js";
 export * from "./ports/git-provider.js";
 export * from "./ports/llm-provider.js";
 export * from "./ports/secret-store.js";
+export * from "./ports/spec-repository.js";
 export * from "./ports/ticket-provider.js";
 export * from "./result.js";
 export * from "./rules/index.js";
+export * from "./specs/index.js";

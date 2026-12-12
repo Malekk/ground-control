@@ -19,7 +19,9 @@ ajouter sans toucher au domaine. AGENTS.md impose une architecture hexagonale : 
 - `EventLog` : `append` et `list` uniquement, aucune méthode de modification (table `events` en ajout seul). Un
   événement est une union discriminée Zod sur `type` (liste fermée de D-019), avec `actorType` / `actorId`.
 - Les montants sont des **micro-dollars entiers** (`costMicroUsd`, D-015), jamais des flottants.
-- Les autres ports de D-032 (`SpecRepository`, `TicketRepository`, `RunRepository`, `ProjectRepository`,
+- `SpecRepository` (#27) : lecture des versions, insertion d'un brouillon, validation atomique (la version validée
+  précédente est archivée dans la même opération).
+- Les autres ports de D-032 ( `TicketRepository`, `RunRepository`, `ProjectRepository`,
   `LockProvider`, `Scheduler`) arrivent avec le ticket qui en a besoin, selon les mêmes règles.
 - Les statuts des entités reprennent exactement les enums de la base (`packages/db`) pour que la conversion soit triviale ;
   `core` n'importe jamais `packages/db`.

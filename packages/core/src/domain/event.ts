@@ -7,6 +7,9 @@ import { projectPolicySchema } from "./policy.js";
 export const actorTypeSchema = z.enum(["human", "agent", "system"]);
 export type ActorType = z.infer<typeof actorTypeSchema>;
 
+/** Auteur d'une action : `actorId` est `null` pour le système. */
+export type Actor = { actorType: ActorType; actorId: string | null };
+
 const connectionProviderSchema = z.enum(["github", "vercel", "anthropic", "openai", "deepseek"]);
 const reason = z.string().trim().min(1);
 
