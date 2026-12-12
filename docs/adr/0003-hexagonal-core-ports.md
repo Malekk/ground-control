@@ -21,8 +21,12 @@ ajouter sans toucher au domaine. AGENTS.md impose une architecture hexagonale : 
 - Les montants sont des **micro-dollars entiers** (`costMicroUsd`, D-015), jamais des flottants.
 - `SpecRepository` (#27) : lecture des versions, insertion d'un brouillon, validation atomique (la version validée
   précédente est archivée dans la même opération).
-- Les autres ports de D-032 ( `TicketRepository`, `RunRepository`, `ProjectRepository`,
-  `LockProvider`, `Scheduler`) arrivent avec le ticket qui en a besoin, selon les mêmes règles.
+- `LockProvider` (verrou `SET NX` avec jeton, libéré seulement par son détenteur), `RateLimiter` (fenêtre fixe),
+  `Scheduler` (appel différé et signé vers une route `/api/...`), `RunRepository` et `ProjectRepository` (méthodes
+  ajoutées au besoin des tickets) arrivent avec #13. `RateLimiter` n'est pas listé dans D-032 : c'est un port de plus,
+  pour garder la limitation de débit (D-025) testable sans Redis.
+- Les ports restants de D-032 (`TicketRepository`, et les méthodes manquantes des dépôts) arrivent avec leur ticket,
+  selon les mêmes règles.
 - Les statuts des entités reprennent exactement les enums de la base (`packages/db`) pour que la conversion soit triviale ;
   `core` n'importe jamais `packages/db`.
 - Chaque méthode de port renvoie un `Result<T, ProviderError>` (D-029) : les erreurs attendues sont des valeurs

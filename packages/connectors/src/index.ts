@@ -1,2 +1,2 @@
-// Point d'entrée du package. Le contenu réel arrive avec les tickets suivants.
-export const packageName = "connectors";
+// Adaptateurs qui implémentent les ports du cœur.
+export * from "./upstash/index.js";
