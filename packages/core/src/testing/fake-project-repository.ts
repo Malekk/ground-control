@@ -1,7 +1,7 @@
-import type { Project } from "../domain/project.js";
-import type { ProviderError } from "../domain/provider-error.js";
-import type { ProjectRepository } from "../ports/project-repository.js";
-import { ok, type Result } from "../result.js";
+import type { Project } from "../domain/project";
+import type { ProviderError } from "../domain/provider-error";
+import type { ProjectRepository } from "../ports/project-repository";
+import { ok, type Result } from "../result";
 
 /** Stockage des projets en mémoire, pour les tests. */
 export class FakeProjectRepository implements ProjectRepository {

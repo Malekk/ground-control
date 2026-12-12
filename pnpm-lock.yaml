@@ -187,6 +187,9 @@ importers:
       '@ground-control/core':
         specifier: workspace:*
         version: link:../../packages/core
+      '@ground-control/db':
+        specifier: workspace:*
+        version: link:../../packages/db
       '@supabase/ssr':
         specifier: 0.12.7
         version: 0.12.7(@supabase/supabase-js@2.120.0)
@@ -251,6 +254,9 @@ importers:
       '@ground-control/core':
         specifier: workspace:*
         version: link:../core
+      '@ground-control/db':
+        specifier: workspace:*
+        version: link:../db
       '@upstash/qstash':
         specifier: 2.13.0
         version: 2.13.0
@@ -269,6 +275,9 @@ importers:
 
   packages/db:
     dependencies:
+      '@ground-control/core':
+        specifier: workspace:*
+        version: link:../core
       drizzle-orm:
         specifier: 0.45.4
         version: 0.45.4(@upstash/redis@1.41.1)(postgres@3.4.9)

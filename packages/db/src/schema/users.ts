@@ -1,7 +1,7 @@
 import { sql } from "drizzle-orm";
 import { pgPolicy, pgTable, text, uuid } from "drizzle-orm/pg-core";
 import { authenticatedRole, authUid, authUsers } from "drizzle-orm/supabase";
-import { createdAt, updatedAt } from "./columns.js";
+import { createdAt, updatedAt } from "./columns";
 
 /** Profil applicatif d'un utilisateur Supabase Auth (même identifiant que auth.users). */
 export const users = pgTable(

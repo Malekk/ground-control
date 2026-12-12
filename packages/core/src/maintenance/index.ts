@@ -1,2 +1,2 @@
-export * from "./daily-maintenance.js";
-export * from "./run-locks.js";
+export * from "./daily-maintenance";
+export * from "./run-locks";

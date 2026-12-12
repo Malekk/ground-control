@@ -1,3 +1,3 @@
-export * from "./spec-errors.js";
-export * from "./spec-lifecycle.js";
-export * from "./spec-rules.js";
+export * from "./spec-errors";
+export * from "./spec-lifecycle";
+export * from "./spec-rules";

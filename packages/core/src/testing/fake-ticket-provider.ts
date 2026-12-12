@@ -1,12 +1,12 @@
-import { type ProviderError, providerError } from "../domain/provider-error.js";
+import { type ProviderError, providerError } from "../domain/provider-error";
 import {
   type CreateTicketInput,
   createTicketInputSchema,
   type ExternalTicket,
   type ExternalTicketState,
   type TicketProvider,
-} from "../ports/ticket-provider.js";
-import { err, ok, type Result } from "../result.js";
+} from "../ports/ticket-provider";
+import { err, ok, type Result } from "../result";
 
 /** Implémentation en mémoire de `TicketProvider`, pour les tests. */
 export class FakeTicketProvider implements TicketProvider {

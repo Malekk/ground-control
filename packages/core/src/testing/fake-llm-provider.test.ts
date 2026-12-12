@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { z } from "zod";
-import { providerError } from "../domain/provider-error.js";
-import { FakeLLMProvider } from "./fake-llm-provider.js";
+import { providerError } from "../domain/provider-error";
+import { FakeLLMProvider } from "./fake-llm-provider";
 
 const messages = [{ role: "user" as const, content: "Bonjour" }];
 const schema = z.object({ answer: z.string() });

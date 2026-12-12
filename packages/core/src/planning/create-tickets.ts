@@ -1,8 +1,8 @@
-import type { ProviderError } from "../domain/provider-error.js";
-import type { ExternalTicket, TicketProvider } from "../ports/ticket-provider.js";
-import { err, ok, type Result } from "../result.js";
-import type { PlannedTicket, PlannedTicketKey } from "./plan.js";
-import type { ApprovedPlan } from "./review-plan.js";
+import type { ProviderError } from "../domain/provider-error";
+import type { ExternalTicket, TicketProvider } from "../ports/ticket-provider";
+import { err, ok, type Result } from "../result";
+import type { PlannedTicket, PlannedTicketKey } from "./plan";
+import type { ApprovedPlan } from "./review-plan";
 
 export type CreatedTicket = { key: PlannedTicketKey; ticket: ExternalTicket };
 
@@ -16,6 +16,9 @@ export type CreateTicketsError = {
 };
 
 export const riskLabel = (ticket: PlannedTicket): string => `risk:${ticket.risk}`;
+
+/** Libellé qui marque les tickets gérés par Ground Control ; les autres sont ignorés (D-020). */
+export const GROUND_CONTROL_LABEL = "ground-control";
 
 /** Corps du ticket : description, critères de fin à cocher, fichiers, dépendances. */
 export const renderTicketBody = (ticket: PlannedTicket, dependencies: ExternalTicket[]): string => {
@@ -55,7 +58,7 @@ export const createTicketsFromPlan = async (
     const result = await provider.createTicket({
       title: planned.title,
       body: renderTicketBody(planned, dependencies),
-      labels: [...extraLabels, riskLabel(planned)],
+      labels: [...new Set([GROUND_CONTROL_LABEL, ...extraLabels, riskLabel(planned)])],
     });
     if (!result.ok) {
       return err({

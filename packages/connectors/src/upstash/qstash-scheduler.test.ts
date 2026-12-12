@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { type QStashPublisher, QStashScheduler } from "./qstash-scheduler.js";
+import { type QStashPublisher, QStashScheduler } from "./qstash-scheduler";
 
 const recorder = (reply: unknown) => {
   const requests: unknown[] = [];

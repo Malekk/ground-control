@@ -1,8 +1,8 @@
-import type { ProviderError } from "../domain/provider-error.js";
-import type { EventLog } from "../ports/event-log.js";
-import type { ProjectRepository } from "../ports/project-repository.js";
-import type { RunRepository } from "../ports/run-repository.js";
-import { err, ok, type Result } from "../result.js";
+import type { ProviderError } from "../domain/provider-error";
+import type { EventLog } from "../ports/event-log";
+import type { ProjectRepository } from "../ports/project-repository";
+import type { RunRepository } from "../ports/run-repository";
+import { err, ok, type Result } from "../result";
 
 /** Une exécution `running` depuis plus de 6 h est considérée comme perdue (D-025). */
 export const STALE_RUN_AFTER_MS = 6 * 60 * 60 * 1000;

@@ -1,6 +1,6 @@
-import { type Spec, type SpecContent, specContentSchema } from "../domain/spec.js";
-import { err, ok, type Result } from "../result.js";
-import type { SpecError } from "./spec-errors.js";
+import { type Spec, type SpecContent, specContentSchema } from "../domain/spec";
+import { err, ok, type Result } from "../result";
+import type { SpecError } from "./spec-errors";
 
 /** Valide une spec proposée (ex. sortie du modèle) contre le schéma D-007. */
 export const parseSpecContent = (input: unknown): Result<SpecContent, SpecError> => {

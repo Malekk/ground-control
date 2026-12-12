@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import type { TicketStatus } from "../domain/ticket.js";
-import { computeExecutionOrder, computeExecutionWaves, isRunnable } from "./execution-order.js";
+import type { TicketStatus } from "../domain/ticket";
+import { computeExecutionOrder, computeExecutionWaves, isRunnable } from "./execution-order";
 
 describe("computeExecutionOrder", () => {
   it("places each ticket after its dependencies", () => {

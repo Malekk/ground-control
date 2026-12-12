@@ -1,9 +1,9 @@
 import { bigint, index, jsonb, pgEnum, pgPolicy, pgTable, text, uuid } from "drizzle-orm/pg-core";
 import { authenticatedRole } from "drizzle-orm/supabase";
-import { createdAt } from "./columns.js";
-import { projects } from "./projects.js";
-import { ownsProject } from "./rls.js";
-import { runs } from "./runs.js";
+import { createdAt } from "./columns";
+import { projects } from "./projects";
+import { ownsProject } from "./rls";
+import { runs } from "./runs";
 
 /** Auteur d'un événement (D-019). */
 export const eventActorType = pgEnum("event_actor_type", ["human", "agent", "system"]);

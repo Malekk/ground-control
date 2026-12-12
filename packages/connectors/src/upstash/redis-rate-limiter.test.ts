@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { FIXED_WINDOW_SCRIPT, RedisRateLimiter } from "./redis-rate-limiter.js";
+import { FIXED_WINDOW_SCRIPT, RedisRateLimiter } from "./redis-rate-limiter";
 
 const now = new Date("2026-12-12T10:00:00Z");
 

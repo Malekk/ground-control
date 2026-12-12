@@ -1,6 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { afterAll, describe, expect, it } from "vitest";
-import { connect } from "./database.js";
+import { connect } from "./database";
 
 const sql = connect();
 afterAll(() => sql.end());

@@ -1,5 +1,5 @@
-import type { Project } from "../domain/project.js";
-import type { Run } from "../domain/run.js";
+import type { Project } from "../domain/project";
+import type { Run } from "../domain/run";
 
 const epoch = new Date("2026-01-01T00:00:00Z");
 

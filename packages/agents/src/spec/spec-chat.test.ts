@@ -1,7 +1,7 @@
 import { approveSpec, type SpecContent, type SpecDependencies } from "@ground-control/core";
 import { FakeEventLog, FakeLLMProvider, FakeSpecRepository } from "@ground-control/core/testing";
 import { describe, expect, it } from "vitest";
-import { runSpecChatTurn } from "./spec-chat.js";
+import { runSpecChatTurn } from "./spec-chat";
 
 const projectId = "7f0f9c4e-2a3b-4c5d-8e9f-0a1b2c3d4e5f";
 const spec = (overrides: Partial<SpecContent> = {}): SpecContent => ({

@@ -7,8 +7,8 @@ import {
   type Result,
 } from "@ground-control/core";
 import { z } from "zod";
-import { upstashUnavailable } from "./errors.js";
-import type { RedisCommands } from "./redis-lock-provider.js";
+import { upstashUnavailable } from "./errors";
+import type { RedisCommands } from "./redis-lock-provider";
 
 /** Compteur à fenêtre fixe, atomique : incrémente, pose l'expiration au premier appel, renvoie le TTL. */
 export const FIXED_WINDOW_SCRIPT = `local count = redis.call("incr", KEYS[1])

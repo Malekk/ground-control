@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { defaultProjectPolicy, type ProjectPolicy, projectPolicySchema } from "../domain/policy.js";
-import { decideMerge, type MergeBlocker, type MergeCandidate } from "./merge-decision.js";
+import { defaultProjectPolicy, type ProjectPolicy, projectPolicySchema } from "../domain/policy";
+import { decideMerge, type MergeBlocker, type MergeCandidate } from "./merge-decision";
 
 const enabledPolicy: ProjectPolicy = {
   ...defaultProjectPolicy(),

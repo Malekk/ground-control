@@ -8,7 +8,7 @@ import type {
   specs,
   tickets,
   users,
-} from "./schema/index.js";
+} from "./schema/index";
 
 export type UserRow = typeof users.$inferSelect;
 export type NewUserRow = typeof users.$inferInsert;

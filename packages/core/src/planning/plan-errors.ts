@@ -1,4 +1,4 @@
-import type { PlannedTicketKey } from "./plan.js";
+import type { PlannedTicketKey } from "./plan";
 
 /** Erreurs typées du planificateur, au format `{ code, message }` (D-009, D-029). */
 export type PlanError =

@@ -1,4 +1,4 @@
-import type { PlannedTicket } from "./plan.js";
+import type { PlannedTicket } from "./plan";
 
 /** Fabrique un ticket planifié valide pour les tests. */
 export const plannedTicket = (

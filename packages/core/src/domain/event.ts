@@ -1,7 +1,7 @@
 import { z } from "zod";
-import { llmProviderNameSchema } from "../ports/llm-provider.js";
-import { idSchema, microUsdSchema, riskLevelSchema } from "./common.js";
-import { projectPolicySchema } from "./policy.js";
+import { llmProviderNameSchema } from "../ports/llm-provider";
+import { idSchema, microUsdSchema, riskLevelSchema } from "./common";
+import { projectPolicySchema } from "./policy";
 
 /** Auteur d'un événement (colonnes `actor_type` / `actor_id`, D-019). */
 export const actorTypeSchema = z.enum(["human", "agent", "system"]);

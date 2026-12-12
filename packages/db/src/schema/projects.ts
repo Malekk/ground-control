@@ -1,8 +1,8 @@
 import { sql } from "drizzle-orm";
 import { index, pgEnum, pgPolicy, pgTable, text, uuid } from "drizzle-orm/pg-core";
 import { authenticatedRole, authUid } from "drizzle-orm/supabase";
-import { createdAt, id, updatedAt } from "./columns.js";
-import { users } from "./users.js";
+import { createdAt, id, updatedAt } from "./columns";
+import { users } from "./users";
 
 /** Un projet en pause ne lance plus d'exécution (bouton d'arrêt, D-018). */
 export const projectStatus = pgEnum("project_status", ["active", "paused"]);

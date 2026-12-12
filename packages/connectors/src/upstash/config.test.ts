@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createUpstashAdapters, upstashEnvSchema } from "./config.js";
+import { createUpstashAdapters, upstashEnvSchema } from "./config";
 
 describe("createUpstashAdapters", () => {
   it("validates the environment and builds adapters without any network call", () => {

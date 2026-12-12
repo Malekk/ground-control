@@ -1,2 +1,4 @@
 // Adaptateurs qui implémentent les ports du cœur.
-export * from "./upstash/index.js";
+export const packageName = "connectors";
+export * from "./upstash/index";
+export { VaultSecretStore } from "./vault/vault-secret-store";
