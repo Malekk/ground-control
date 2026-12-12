@@ -26,6 +26,8 @@ export const connections = pgTable(
     label: text("label"),
     /** Identifiant du secret dans vault.secrets. */
     vaultSecretId: uuid("vault_secret_id").notNull(),
+    /** Quatre derniers caractères du secret, seule partie affichable (D-006). */
+    secretHint: text("secret_hint").notNull().default(""),
     createdAt: createdAt(),
     updatedAt: updatedAt(),
   },

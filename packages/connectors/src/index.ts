@@ -1,2 +1,3 @@
-// Point d'entrée du package. Le contenu réel arrive avec les tickets suivants.
+// Adaptateurs qui implémentent les ports du cœur.
 export const packageName = "connectors";
+export { VaultSecretStore } from "./vault/vault-secret-store";

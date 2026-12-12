@@ -14,6 +14,8 @@ export default async function setup(): Promise<void> {
       DROP SCHEMA IF EXISTS public CASCADE;
       DROP SCHEMA IF EXISTS auth CASCADE;
       DROP SCHEMA IF EXISTS drizzle CASCADE;
+      DROP SCHEMA IF EXISTS vault CASCADE;
+      DROP SCHEMA IF EXISTS private CASCADE;
       CREATE SCHEMA public;
     `);
     await sql.unsafe(await readFile(shimFile, "utf8"));
