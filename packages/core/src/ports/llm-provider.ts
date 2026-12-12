@@ -29,8 +29,8 @@ export type LLMMessage = z.infer<typeof llmMessageSchema>;
 export const llmUsageSchema = z.object({
   inputTokens: z.number().int().nonnegative(),
   outputTokens: z.number().int().nonnegative(),
-  /** Coût estimé de l'appel, en dollars. */
-  costUsd: z.number().nonnegative(),
+  /** Coût estimé de l'appel, en micro-dollars entiers (D-015). */
+  costMicroUsd: z.number().int().nonnegative(),
 });
 export type LLMUsage = z.infer<typeof llmUsageSchema>;
 

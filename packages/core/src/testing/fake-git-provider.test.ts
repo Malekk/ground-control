@@ -34,7 +34,7 @@ describe("FakeGitProvider", () => {
     expect(merged.ok).toBe(true);
     expect(provider.merges).toEqual([{ number: 1, method: "merge" }]);
     const again = await provider.mergePullRequest(1, "merge");
-    expect(again.ok === false && again.error.kind).toBe("conflict");
+    expect(again.ok === false && again.error.code).toBe("conflict");
     const fetched = await provider.getPullRequest(1);
     expect(fetched.ok && fetched.value.state).toBe("merged");
   });
@@ -43,8 +43,8 @@ describe("FakeGitProvider", () => {
     const provider = new FakeGitProvider();
     const fetched = await provider.getPullRequest(9);
     const merged = await provider.mergePullRequest(9, "squash");
-    expect(fetched.ok === false && fetched.error.kind).toBe("not_found");
-    expect(merged.ok === false && merged.error.kind).toBe("not_found");
+    expect(fetched.ok === false && fetched.error.code).toBe("not_found");
+    expect(merged.ok === false && merged.error.code).toBe("not_found");
   });
 
   it("reports branch protection", async () => {

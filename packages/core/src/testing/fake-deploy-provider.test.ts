@@ -34,7 +34,7 @@ describe("FakeDeployProvider", () => {
     const provider = new FakeDeployProvider();
     const byId = await provider.getDeployment("nope");
     const byCommit = await provider.getDeploymentForCommit("nope", "production");
-    expect(byId.ok === false && byId.error.kind).toBe("not_found");
-    expect(byCommit.ok === false && byCommit.error.kind).toBe("not_found");
+    expect(byId.ok === false && byId.error.code).toBe("not_found");
+    expect(byCommit.ok === false && byCommit.error.code).toBe("not_found");
   });
 });

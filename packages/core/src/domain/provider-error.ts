@@ -1,7 +1,7 @@
 import { z } from "zod";
 
-/** Catégories d'échec communes à tous les adaptateurs de fournisseurs externes. */
-export const providerErrorKindSchema = z.enum([
+/** Codes d'échec communs à tous les adaptateurs de fournisseurs externes (D-029). */
+export const providerErrorCodeSchema = z.enum([
   "not_found",
   "unauthorized",
   "forbidden",
@@ -12,10 +12,10 @@ export const providerErrorKindSchema = z.enum([
   "unsupported",
   "unavailable",
 ]);
-export type ProviderErrorKind = z.infer<typeof providerErrorKindSchema>;
+export type ProviderErrorCode = z.infer<typeof providerErrorCodeSchema>;
 
 export const providerErrorSchema = z.object({
-  kind: providerErrorKindSchema,
+  code: providerErrorCodeSchema,
   /** Message lisible, sans secret ni donnée sensible. */
   message: z.string(),
   /** Délai conseillé avant nouvelle tentative (limitation de débit). */
@@ -24,8 +24,8 @@ export const providerErrorSchema = z.object({
 export type ProviderError = z.infer<typeof providerErrorSchema>;
 
 export const providerError = (
-  kind: ProviderErrorKind,
+  code: ProviderErrorCode,
   message: string,
   retryAfterSeconds?: number,
 ): ProviderError =>
-  retryAfterSeconds === undefined ? { kind, message } : { kind, message, retryAfterSeconds };
+  retryAfterSeconds === undefined ? { code, message } : { code, message, retryAfterSeconds };

@@ -24,7 +24,7 @@ describe("FakeLLMProvider", () => {
   it("rejects an object that does not match the schema", async () => {
     const llm = new FakeLLMProvider([{ kind: "object", object: { answer: 42 } }]);
     const result = await llm.generateObject({ schema, messages });
-    expect(result.ok === false && result.error.kind).toBe("invalid_response");
+    expect(result.ok === false && result.error.code).toBe("invalid_response");
   });
 
   it("returns scripted errors and fails when the queue is empty", async () => {
@@ -33,12 +33,12 @@ describe("FakeLLMProvider", () => {
     ]);
     const limited = await llm.generateText({ messages });
     expect(limited.ok === false && limited.error).toEqual({
-      kind: "rate_limited",
+      code: "rate_limited",
       message: "trop d'appels",
       retryAfterSeconds: 30,
     });
     const empty = await llm.generateText({ messages });
-    expect(empty.ok === false && empty.error.kind).toBe("unavailable");
+    expect(empty.ok === false && empty.error.code).toBe("unavailable");
   });
 
   it("refuses tools when the model cannot call tools", async () => {
@@ -51,12 +51,12 @@ describe("FakeLLMProvider", () => {
       messages,
       tools: [{ name: "search", description: "Recherche", inputSchema: z.object({}) }],
     });
-    expect(result.ok === false && result.error.kind).toBe("unsupported");
+    expect(result.ok === false && result.error.code).toBe("unsupported");
     expect(llm.remainingResponses).toBe(1);
   });
 
   it("returns tool calls with usage", async () => {
-    const usage = { inputTokens: 10, outputTokens: 5, costUsd: 0.001 };
+    const usage = { inputTokens: 10, outputTokens: 5, costMicroUsd: 1000 };
     const llm = new FakeLLMProvider([
       { kind: "text", text: "", toolCalls: [{ toolName: "search", input: { q: "x" } }], usage },
     ]);
@@ -71,6 +71,6 @@ describe("FakeLLMProvider", () => {
   it("reports a mismatch between the scripted kind and the method", async () => {
     const llm = new FakeLLMProvider([{ kind: "text", text: "x" }]);
     const result = await llm.generateObject({ schema, messages });
-    expect(result.ok === false && result.error.kind).toBe("invalid_response");
+    expect(result.ok === false && result.error.code).toBe("invalid_response");
   });
 });
