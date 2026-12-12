@@ -22,12 +22,12 @@ const approved = (): ApprovedPlan => {
 describe("createTicketsFromPlan", () => {
   it("creates tickets in execution order with dependency references", async () => {
     const provider = new FakeTicketProvider();
-    const result = await createTicketsFromPlan(approved(), provider, ["v1"]);
+    const result = await createTicketsFromPlan(approved(), provider, ["v1", "ground-control"]);
     expect(result.ok).toBe(true);
     if (!result.ok) return;
     expect(result.value.map((created) => created.key)).toEqual(["T1", "T2"]);
     const second = provider.all[1];
-    expect(second?.labels).toEqual(["v1", "risk:medium"]);
+    expect(second?.labels).toEqual(["ground-control", "v1", "risk:medium"]);
     expect(second?.body).toContain("Dépend de #1.");
     expect(second?.body).toContain("- [ ] T2 est livré");
     expect(second?.body).toContain("- `src/a.ts`");
