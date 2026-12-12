@@ -17,4 +17,5 @@ export * from "./ports/secret-store.js";
 export * from "./ports/spec-repository.js";
 export * from "./ports/ticket-provider.js";
 export * from "./result.js";
+export * from "./rules/index.js";
 export * from "./specs/index.js";
