@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { AGENT_RUN_ESTIMATE_MICRO_USD, checkBudget } from "./budget.js";
+import { AGENT_RUN_ESTIMATE_MICRO_USD, checkBudget } from "./budget";
 
 const policy = { monthlyBudgetUsd: 20 };
 const usd = (amount: number) => amount * 1_000_000;

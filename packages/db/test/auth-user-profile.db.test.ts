@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { afterAll, describe, expect, it } from "vitest";
-import { connect } from "./database.js";
+import { connect } from "./database";
 
 const sql = connect();
 afterAll(() => sql.end());

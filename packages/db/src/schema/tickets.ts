@@ -1,9 +1,9 @@
 import { sql } from "drizzle-orm";
 import { index, integer, pgEnum, pgTable, text, unique, uuid } from "drizzle-orm/pg-core";
-import { createdAt, id, updatedAt } from "./columns.js";
-import { projectOwnerPolicy } from "./project-scoped.js";
-import { projects } from "./projects.js";
-import { specs } from "./specs.js";
+import { createdAt, id, updatedAt } from "./columns";
+import { projectOwnerPolicy } from "./project-scoped";
+import { projects } from "./projects";
+import { specs } from "./specs";
 
 export const ticketStatus = pgEnum("ticket_status", [
   "todo",

@@ -1,9 +1,9 @@
-import type { Datasets } from "./datasets.js";
-import { replayProvider, runPipeline } from "./replay.js";
-import { scorePlan } from "./scorers/plan.js";
-import { type RuleCaseResult, scoreMergeCase } from "./scorers/rules.js";
-import { scoreSpec } from "./scorers/spec.js";
-import { mean, round } from "./scorers/text.js";
+import type { Datasets } from "./datasets";
+import { replayProvider, runPipeline } from "./replay";
+import { scorePlan } from "./scorers/plan";
+import { type RuleCaseResult, scoreMergeCase } from "./scorers/rules";
+import { scoreSpec } from "./scorers/spec";
+import { mean, round } from "./scorers/text";
 
 /** Scores de 0 à 1 par métrique (`spec.coverage`…) et par catégorie (`spec`, `plan`, `rules`). */
 export type Scores = Record<string, number>;

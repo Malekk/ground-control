@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { riskLevelSchema } from "../domain/common.js";
+import { riskLevelSchema } from "../domain/common";
 
 /**
  * Règles de découpage (D-009) : tickets courts, un objectif chacun, PR cible < 400 lignes.

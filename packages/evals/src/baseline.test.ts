@@ -1,10 +1,10 @@
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
-import { baselineSchema, findRegressions, formatScoreTable } from "./baseline.js";
-import { loadDatasets } from "./datasets.js";
-import { BASELINE_FILE } from "./paths.js";
-import { runEvals } from "./run-evals.js";
+import { baselineSchema, findRegressions, formatScoreTable } from "./baseline";
+import { loadDatasets } from "./datasets";
+import { BASELINE_FILE } from "./paths";
+import { runEvals } from "./run-evals";
 
 const DEGRADED_DIR = fileURLToPath(new URL("../test-fixtures/degraded", import.meta.url));
 

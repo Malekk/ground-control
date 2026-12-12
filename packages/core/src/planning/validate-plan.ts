@@ -1,13 +1,13 @@
-import { err, ok, type Result } from "../result.js";
-import { computeExecutionOrder, computeExecutionWaves } from "./execution-order.js";
-import { type PlannedTicketKey, type TicketPlan, ticketPlanSchema } from "./plan.js";
+import { err, ok, type Result } from "../result";
+import { computeExecutionOrder, computeExecutionWaves } from "./execution-order";
+import { type PlannedTicketKey, type TicketPlan, ticketPlanSchema } from "./plan";
 import {
   dependencyCycleError,
   duplicateKeyError,
   type PlanError,
   planSchemaError,
   unknownDependencyError,
-} from "./plan-errors.js";
+} from "./plan-errors";
 
 declare const validatedBrand: unique symbol;
 

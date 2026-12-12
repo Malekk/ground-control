@@ -1,5 +1,6 @@
+import { err, ok } from "@ground-control/core";
 import { sanitizeRedirectPath } from "./paths";
-import { type AuthClient, type AuthResult, authErr, authOk } from "./types";
+import type { AuthClient, AuthResult } from "./types";
 
 export const CALLBACK_PATH = "/auth/callback";
 
@@ -16,9 +17,9 @@ export async function startGitHubSignIn(
     options: { redirectTo: callback.toString() },
   });
   if (error || !data.url) {
-    return authErr({ code: "provider_unavailable", message: error?.message ?? "URL absente" });
+    return err({ code: "provider_unavailable", message: error?.message ?? "URL absente" });
   }
-  return authOk({ url: data.url });
+  return ok({ url: data.url });
 }
 
 /** Termine la connexion : échange le code OAuth contre une session (cookies). */
@@ -26,21 +27,21 @@ export async function completeSignIn(
   auth: AuthClient,
   params: { code: string | null; flowId?: string | null },
 ): Promise<AuthResult<void>> {
-  if (!params.code) return authErr({ code: "missing_code", message: "Code OAuth absent" });
+  if (!params.code) return err({ code: "missing_code", message: "Code OAuth absent" });
 
   const { error } = await auth.exchangeCodeForSession(
     params.code,
     params.flowId ? { flowId: params.flowId } : undefined,
   );
   if (error) {
-    return authErr({ code: "code_exchange_failed", message: error.message });
+    return err({ code: "code_exchange_failed", message: error.message });
   }
-  return authOk(undefined);
+  return ok(undefined);
 }
 
 /** Ferme la session courante. */
 export async function signOutUser(auth: AuthClient): Promise<AuthResult<void>> {
   const { error } = await auth.signOut();
-  if (error) return authErr({ code: "sign_out_failed", message: error.message });
-  return authOk(undefined);
+  if (error) return err({ code: "sign_out_failed", message: error.message });
+  return ok(undefined);
 }

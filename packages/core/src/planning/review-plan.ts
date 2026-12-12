@@ -1,7 +1,7 @@
-import { err, type Result } from "../result.js";
-import type { PlannedTicket, PlannedTicketKey } from "./plan.js";
-import type { PlanError } from "./plan-errors.js";
-import { type ValidatedPlan, validatePlan } from "./validate-plan.js";
+import { err, type Result } from "../result";
+import type { PlannedTicket, PlannedTicketKey } from "./plan";
+import type { PlanError } from "./plan-errors";
+import { type ValidatedPlan, validatePlan } from "./validate-plan";
 
 declare const approvedBrand: unique symbol;
 

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { scorePlan } from "./plan.js";
-import { scoreMergeCase } from "./rules.js";
-import { scoreSpec } from "./spec.js";
+import { scorePlan } from "./plan";
+import { scoreMergeCase } from "./rules";
+import { scoreSpec } from "./spec";
 
 const spec = {
   title: "Todo",

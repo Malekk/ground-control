@@ -32,7 +32,8 @@ parcours OAuth GitHub n'est pas testé de bout en bout : seule la demande de red
   (à documenter dans `.env.example`).
 - **Port du cœur** (GitHub, LLM, Vault…) : à l'endroit où l'adaptateur est construit, choisir le fake de
   `@ground-control/core/testing` quand `isE2ETestMode()` (`src/lib/e2e/test-mode.ts`) vaut `true`.
-  Ce mode refuse de démarrer si `VERCEL_ENV=production`.
+  Ce mode refuse de démarrer sur Vercel (`VERCEL` défini, préproduction comprise) et avec `NODE_ENV=production` :
+  les e2e tournent avec `next dev`.
 
 ## CI
 

@@ -1,12 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { providerError } from "../domain/provider-error.js";
-import type { CreateTicketInput } from "../ports/ticket-provider.js";
-import { err } from "../result.js";
-import { FakeTicketProvider } from "../testing/fake-ticket-provider.js";
-import { createTicketsFromPlan, renderTicketBody } from "./create-tickets.js";
-import { plannedTicket } from "./fixtures.test-helpers.js";
-import { type ApprovedPlan, approvePlan } from "./review-plan.js";
-import { validatePlan } from "./validate-plan.js";
+import { providerError } from "../domain/provider-error";
+import type { CreateTicketInput } from "../ports/ticket-provider";
+import { err } from "../result";
+import { FakeTicketProvider } from "../testing/fake-ticket-provider";
+import { createTicketsFromPlan, renderTicketBody } from "./create-tickets";
+import { plannedTicket } from "./fixtures.test-helpers";
+import { type ApprovedPlan, approvePlan } from "./review-plan";
+import { validatePlan } from "./validate-plan";
 
 const approved = (): ApprovedPlan => {
   const result = validatePlan({

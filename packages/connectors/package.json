@@ -10,5 +10,9 @@
   "scripts": {
     "typecheck": "tsc --noEmit",
     "test": "vitest run"
+  },
+  "dependencies": {
+    "@ground-control/core": "workspace:*",
+    "@ground-control/db": "workspace:*"
   }
 }

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { type PullRequest, pullRequestSchema } from "../ports/git-provider.js";
-import { FakeGitProvider } from "./fake-git-provider.js";
+import { type PullRequest, pullRequestSchema } from "../ports/git-provider";
+import { FakeGitProvider } from "./fake-git-provider";
 
 const pullRequest = (overrides: Partial<PullRequest> = {}): PullRequest =>
   pullRequestSchema.parse({

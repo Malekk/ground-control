@@ -1,4 +1,4 @@
-import type { ProviderError } from "../domain/provider-error.js";
+import type { ProviderError } from "../domain/provider-error";
 
 /** Erreurs typées du domaine de la spec, au format `{ code, message }` (D-029). */
 export type SpecError =

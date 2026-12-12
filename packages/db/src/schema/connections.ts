@@ -1,7 +1,7 @@
 import { index, pgEnum, pgTable, text, unique, uuid } from "drizzle-orm/pg-core";
-import { createdAt, id, updatedAt } from "./columns.js";
-import { projectOwnerPolicy } from "./project-scoped.js";
-import { projects } from "./projects.js";
+import { createdAt, id, updatedAt } from "./columns";
+import { projectOwnerPolicy } from "./project-scoped";
+import { projects } from "./projects";
 
 export const connectionProvider = pgEnum("connection_provider", [
   "github",
@@ -26,6 +26,8 @@ export const connections = pgTable(
     label: text("label"),
     /** Identifiant du secret dans vault.secrets. */
     vaultSecretId: uuid("vault_secret_id").notNull(),
+    /** Quatre derniers caractères du secret, seule partie affichable (D-006). */
+    secretHint: text("secret_hint").notNull().default(""),
     createdAt: createdAt(),
     updatedAt: updatedAt(),
   },

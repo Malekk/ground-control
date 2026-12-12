@@ -1,6 +1,6 @@
 import { getTableConfig } from "drizzle-orm/pg-core";
 import { describe, expect, it } from "vitest";
-import * as schema from "./index.js";
+import * as schema from "./index";
 
 const tables = [
   schema.users,

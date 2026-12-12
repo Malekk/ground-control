@@ -9,8 +9,8 @@ import {
   specContentSchema,
   updateSpec,
 } from "@ground-control/core";
-import { type AgentError, ensureToolCapableModel, llmError } from "../errors.js";
-import { buildSpecMessages, SPEC_SYSTEM_PROMPT, UPDATE_SPEC_TOOL_NAME } from "./prompt.js";
+import { type AgentError, ensureToolCapableModel, llmError } from "../errors";
+import { buildSpecMessages, SPEC_SYSTEM_PROMPT, UPDATE_SPEC_TOOL_NAME } from "./prompt";
 
 /** Outil proposé au modèle pour mettre à jour la spec ; l'entrée est validée par le domaine. */
 export const updateSpecTool: LLMToolDefinition = {

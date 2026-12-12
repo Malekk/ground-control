@@ -1,15 +1,15 @@
-import type { Actor } from "../domain/event.js";
-import type { Spec } from "../domain/spec.js";
-import type { EventLog } from "../ports/event-log.js";
-import type { SpecRepository } from "../ports/spec-repository.js";
-import { err, ok, type Result } from "../result.js";
-import { type SpecError, storageError } from "./spec-errors.js";
+import type { Actor } from "../domain/event";
+import type { Spec } from "../domain/spec";
+import type { EventLog } from "../ports/event-log";
+import type { SpecRepository } from "../ports/spec-repository";
+import { err, ok, type Result } from "../result";
+import { type SpecError, storageError } from "./spec-errors";
 import {
   ensureApprovable,
   ensureEditable,
   nextVersionNumber,
   parseSpecContent,
-} from "./spec-rules.js";
+} from "./spec-rules";
 
 export type SpecDependencies = { specs: SpecRepository; events: EventLog };
 
