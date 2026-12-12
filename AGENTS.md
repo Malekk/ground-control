@@ -61,6 +61,8 @@ packages/
 ## Workflow
 
 - **Toute branche part de `dev`**, juste après `git fetch && git pull` sur `dev`. Toute PR cible `dev` ; seul l'humain fusionne `dev` dans `main`.
+- **Les PR vers `dev` se fusionnent automatiquement** une fois la CI verte : après `gh pr create --base dev`, lancer `gh pr merge --auto --merge`. Le ruleset « Protection dev » impose la CI ; seule la méthode merge (pas de squash) est permise, pour ne pas casser les branches empilées.
+- Branche empilée (dépendance pas encore fusionnée) : la PR cible la branche de la dépendance, sans auto-merge. Quand la dépendance est fusionnée, GitHub recible la PR vers `dev` : activer alors l'auto-merge.
 - **Un ticket = une branche = une PR.** Nom de branche : `feat/<numéro>-<slug>` (ou `fix/`, `chore/`, `docs/`).
 - Commits au format Conventional Commits : `feat(core): add TicketProvider port (#6)`.
 - La PR référence son ticket (`Closes #<numéro>`) et reprend ses critères de fin, cochés.
@@ -74,7 +76,7 @@ pnpm test
 ```
 
 - Pour une migration de base : la générer avec Drizzle, vérifier qu'elle s'applique sur une base vide, et la signaler dans la PR. Ne jamais modifier une migration déjà mergée.
-- Ne jamais merger soi-même : c'est l'humain qui merge (en V1).
+- Ne jamais merger soi-même à la main : les PR vers `dev` passent par l'auto-merge (CI verte) ; la fusion de `dev` dans `main` reste faite par l'humain.
 
 ## Ce que l'agent ne doit pas faire sans validation explicite
 
