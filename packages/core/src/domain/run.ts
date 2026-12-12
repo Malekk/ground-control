@@ -11,8 +11,16 @@ export const runSchema = z.object({
   projectId: idSchema,
   ticketId: idSchema.nullable(),
   agent: z.string().trim().min(1),
+  model: z.string().nullable(),
+  /** Numéro de tentative, à partir de 1 (D-022). */
+  attempt: z.number().int().positive(),
   status: runStatusSchema,
   externalId: z.string().nullable(),
+  inputTokens: z.number().int().nonnegative().nullable(),
+  outputTokens: z.number().int().nonnegative().nullable(),
+  /** Coût en micro-dollars entiers (D-015). */
+  costMicroUsd: z.number().int().nonnegative().nullable(),
+  pullRequestUrl: z.url().nullable(),
   startedAt: z.date().nullable(),
   finishedAt: z.date().nullable(),
   createdAt: z.date(),

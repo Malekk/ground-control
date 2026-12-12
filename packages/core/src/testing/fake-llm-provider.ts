@@ -27,7 +27,7 @@ export const DEFAULT_FAKE_MODEL: LLMModel = {
   capabilities: { toolCalls: true, structuredOutput: true },
 };
 
-const ZERO_USAGE: LLMUsage = { inputTokens: 0, outputTokens: 0, costUsd: 0 };
+const ZERO_USAGE: LLMUsage = { inputTokens: 0, outputTokens: 0, costMicroUsd: 0 };
 
 /**
  * Faux modèle : renvoie des réponses scriptées et enregistre chaque appel.

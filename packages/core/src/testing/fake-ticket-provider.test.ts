@@ -16,7 +16,7 @@ describe("FakeTicketProvider", () => {
     const result = await new FakeTicketProvider().createTicket({ title: " ", body: "" });
     expect(result).toEqual({
       ok: false,
-      error: expect.objectContaining({ kind: "invalid_request" }),
+      error: expect.objectContaining({ code: "invalid_request" }),
     });
   });
 
@@ -47,7 +47,7 @@ describe("FakeTicketProvider", () => {
       await provider.removeLabel("42", "x"),
     ]) {
       expect(result.ok).toBe(false);
-      if (!result.ok) expect(result.error.kind).toBe("not_found");
+      if (!result.ok) expect(result.error.code).toBe("not_found");
     }
   });
 });
