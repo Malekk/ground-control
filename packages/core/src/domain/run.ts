@@ -16,10 +16,10 @@ export const runSchema = z.object({
   attempt: z.number().int().positive(),
   status: runStatusSchema,
   externalId: z.string().nullable(),
-  inputTokens: z.number().int().nonnegative().nullable(),
-  outputTokens: z.number().int().nonnegative().nullable(),
+  inputTokens: z.number().int().nonnegative(),
+  outputTokens: z.number().int().nonnegative(),
   /** Coût en micro-dollars entiers (D-015). */
-  costMicroUsd: z.number().int().nonnegative().nullable(),
+  costMicroUsd: z.number().int().nonnegative(),
   pullRequestUrl: z.url().nullable(),
   startedAt: z.date().nullable(),
   finishedAt: z.date().nullable(),
