@@ -1,4 +1,4 @@
-import type { Result } from "@ground-control/core";
+import { err, ok, type Result } from "@ground-control/core";
 
 // Mode de test de bout en bout (D-027) : l'application branche les fakes des ports
 // (`@ground-control/core/testing`) à la place des adaptateurs externes.
@@ -11,15 +11,12 @@ type ModeEnv = Record<string, string | undefined>;
 export function resolveE2ETestMode(env: ModeEnv): Result<boolean, E2ETestModeError> {
   const enabled = env.E2E_TEST_MODE === "1";
   if (enabled && env.VERCEL_ENV === "production") {
-    return {
-      ok: false,
-      error: {
-        code: "e2e_mode_in_production",
-        message: "E2E_TEST_MODE=1 est interdit en production (VERCEL_ENV=production).",
-      },
-    };
+    return err({
+      code: "e2e_mode_in_production",
+      message: "E2E_TEST_MODE=1 est interdit en production (VERCEL_ENV=production).",
+    });
   }
-  return { ok: true, value: enabled };
+  return ok(enabled);
 }
 
 /**

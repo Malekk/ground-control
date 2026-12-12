@@ -1,8 +1,8 @@
 import { z } from "zod";
-import { idSchema } from "../domain/common.js";
-import type { ProviderError } from "../domain/provider-error.js";
-import type { SecretValue } from "../domain/secret-value.js";
-import type { Result } from "../result.js";
+import { idSchema } from "../domain/common";
+import type { ProviderError } from "../domain/provider-error";
+import type { SecretValue } from "../domain/secret-value";
+import type { Result } from "../result";
 
 /** Référence d'un secret (ex. `connections.vault_secret_id`) ; jamais le secret lui-même. */
 export const secretRefSchema = idSchema;

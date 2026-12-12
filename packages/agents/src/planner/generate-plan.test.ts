@@ -1,8 +1,8 @@
 import { providerError, type SpecContent } from "@ground-control/core";
 import { FakeLLMProvider } from "@ground-control/core/testing";
 import { describe, expect, it } from "vitest";
-import { generatePlan, MAX_PLAN_ATTEMPTS } from "./generate-plan.js";
-import { PLANNER_SYSTEM_PROMPT } from "./prompt.js";
+import { generatePlan, MAX_PLAN_ATTEMPTS } from "./generate-plan";
+import { PLANNER_SYSTEM_PROMPT } from "./prompt";
 
 const spec: SpecContent = {
   title: "Todo",

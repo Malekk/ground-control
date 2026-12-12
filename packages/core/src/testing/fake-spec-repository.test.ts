@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import type { SpecContent } from "../domain/spec.js";
-import { FakeSpecRepository } from "./fake-spec-repository.js";
+import type { SpecContent } from "../domain/spec";
+import { FakeSpecRepository } from "./fake-spec-repository";
 
 const projectId = "7f0f9c4e-2a3b-4c5d-8e9f-0a1b2c3d4e5f";
 const content = { title: "T" } as SpecContent;

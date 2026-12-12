@@ -1,5 +1,5 @@
-import type { TicketStatus } from "../domain/ticket.js";
-import type { PlannedTicketKey } from "./plan.js";
+import type { TicketStatus } from "../domain/ticket";
+import type { PlannedTicketKey } from "./plan";
 
 export type DependencyNode = { key: PlannedTicketKey; dependsOn: PlannedTicketKey[] };
 

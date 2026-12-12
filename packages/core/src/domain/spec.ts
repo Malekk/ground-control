@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { idSchema } from "./common.js";
+import { idSchema } from "./common";
 
 /** Statuts alignés sur l'enum `spec_status` de la base. */
 export const specStatusSchema = z.enum(["draft", "approved", "archived"]);

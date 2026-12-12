@@ -1,8 +1,8 @@
-import type { ProviderError } from "../domain/provider-error.js";
-import type { ExternalTicket, TicketProvider } from "../ports/ticket-provider.js";
-import { err, ok, type Result } from "../result.js";
-import type { PlannedTicket, PlannedTicketKey } from "./plan.js";
-import type { ApprovedPlan } from "./review-plan.js";
+import type { ProviderError } from "../domain/provider-error";
+import type { ExternalTicket, TicketProvider } from "../ports/ticket-provider";
+import { err, ok, type Result } from "../result";
+import type { PlannedTicket, PlannedTicketKey } from "./plan";
+import type { ApprovedPlan } from "./review-plan";
 
 export type CreatedTicket = { key: PlannedTicketKey; ticket: ExternalTicket };
 

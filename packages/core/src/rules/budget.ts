@@ -1,6 +1,6 @@
-import { type MicroUsd, usdToMicroUsd } from "../domain/common.js";
-import type { ProjectPolicy } from "../domain/policy.js";
-import { err, ok, type Result } from "../result.js";
+import { type MicroUsd, usdToMicroUsd } from "../domain/common";
+import type { ProjectPolicy } from "../domain/policy";
+import { err, ok, type Result } from "../result";
 
 /** Estimation forfaitaire d'une exécution d'agent : 2 USD (D-015). */
 export const AGENT_RUN_ESTIMATE_MICRO_USD: MicroUsd = usdToMicroUsd(2);

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { externalTicketSchema } from "../ports/ticket-provider.js";
-import { FakeTicketProvider } from "./fake-ticket-provider.js";
+import { externalTicketSchema } from "../ports/ticket-provider";
+import { FakeTicketProvider } from "./fake-ticket-provider";
 
 describe("FakeTicketProvider", () => {
   it("creates tickets that match the port schema", async () => {

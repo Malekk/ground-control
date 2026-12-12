@@ -1,3 +1,3 @@
-export { createDatabase, type Database } from "./client.js";
-export * from "./schema/index.js";
-export type * from "./types.js";
+export { createDatabase, type Database } from "./client";
+export * from "./schema/index";
+export type * from "./types";

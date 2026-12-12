@@ -1,6 +1,6 @@
 import { specContentSchema } from "@ground-control/core";
-import type { ExpectedFeature } from "../datasets.js";
-import { mean, normalizeText } from "./text.js";
+import type { ExpectedFeature } from "../datasets";
+import { mean, normalizeText } from "./text";
 
 export type SpecScores = { schema: number; coverage: number };
 

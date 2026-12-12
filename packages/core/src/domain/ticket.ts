@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { idSchema, riskLevelSchema } from "./common.js";
+import { idSchema, riskLevelSchema } from "./common";
 
 /** Statuts alignés sur l'enum `ticket_status` de la base (correspondance GitHub : D-020). */
 export const ticketStatusSchema = z.enum(["todo", "in_progress", "in_review", "done", "cancelled"]);

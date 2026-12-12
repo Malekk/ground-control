@@ -1,6 +1,6 @@
 import { z } from "zod";
-import type { ProviderError } from "../domain/provider-error.js";
-import type { Result } from "../result.js";
+import type { ProviderError } from "../domain/provider-error";
+import type { Result } from "../result";
 
 export const deploymentStatusSchema = z.enum(["pending", "succeeded", "failed", "cancelled"]);
 export type DeploymentStatus = z.infer<typeof deploymentStatusSchema>;

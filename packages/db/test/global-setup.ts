@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { drizzle } from "drizzle-orm/postgres-js";
 import { migrate } from "drizzle-orm/postgres-js/migrator";
-import { connect } from "./database.js";
+import { connect } from "./database";
 
 const migrationsFolder = new URL("../migrations", import.meta.url).pathname;
 const shimFile = new URL("./supabase-shim.sql", import.meta.url);

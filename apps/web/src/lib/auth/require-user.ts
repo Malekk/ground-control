@@ -1,5 +1,6 @@
+import { err } from "@ground-control/core";
 import { getAuthenticatedUser } from "./session";
-import { type AuthClient, type AuthenticatedUser, type AuthResult, authErr } from "./types";
+import type { AuthClient, AuthenticatedUser, AuthResult } from "./types";
 
 /**
  * Garde d'accès des pages protégées : le proxy ne suffit pas (D-030, docs Next.js « Data Security »).
@@ -24,7 +25,7 @@ export async function withAuthenticatedUser<T>(
 ): Promise<AuthResult<T>> {
   const user = await getAuthenticatedUser(auth);
   if (!user) {
-    return authErr({ code: "unauthenticated", message: "Aucune session valide" });
+    return err({ code: "unauthenticated", message: "Aucune session valide" });
   }
   return action(user);
 }

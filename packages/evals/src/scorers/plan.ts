@@ -5,7 +5,7 @@ import {
   validatePlan,
 } from "@ground-control/core";
 import { z } from "zod";
-import { mean } from "./text.js";
+import { mean } from "./text";
 
 export type PlanScores = { graph: number; criteria: number; size: number; risk: number };
 

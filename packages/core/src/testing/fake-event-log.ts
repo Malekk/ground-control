@@ -1,7 +1,7 @@
-import { type Event, type NewEvent, newEventSchema } from "../domain/event.js";
-import { type ProviderError, providerError } from "../domain/provider-error.js";
-import { type EventLog, type EventQuery, eventQuerySchema } from "../ports/event-log.js";
-import { err, ok, type Result } from "../result.js";
+import { type Event, type NewEvent, newEventSchema } from "../domain/event";
+import { type ProviderError, providerError } from "../domain/provider-error";
+import { type EventLog, type EventQuery, eventQuerySchema } from "../ports/event-log";
+import { err, ok, type Result } from "../result";
 
 /** Journal en mémoire, en ajout seul, pour les tests. */
 export class FakeEventLog implements EventLog {

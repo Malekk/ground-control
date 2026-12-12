@@ -26,8 +26,3 @@ export type AuthErrorCode =
 export type AuthError = { code: AuthErrorCode; message: string };
 
 export type AuthResult<T> = Result<T, AuthError>;
-
-// Constructeurs locaux : `ok`/`err` du cœur ne sont pas importables à l'exécution par Next.js
-// (imports `.js` vers des sources `.ts`, non résolus par Turbopack). Seul le type `Result` est partagé.
-export const authOk = <T>(value: T): AuthResult<T> => ({ ok: true, value });
-export const authErr = <T = never>(error: AuthError): AuthResult<T> => ({ ok: false, error });

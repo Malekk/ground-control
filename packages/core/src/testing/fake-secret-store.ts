@@ -1,12 +1,12 @@
-import { type ProviderError, providerError } from "../domain/provider-error.js";
-import { SecretValue } from "../domain/secret-value.js";
+import { type ProviderError, providerError } from "../domain/provider-error";
+import { SecretValue } from "../domain/secret-value";
 import {
   type PutSecretInput,
   putSecretInputSchema,
   type SecretRef,
   type SecretStore,
-} from "../ports/secret-store.js";
-import { err, ok, type Result } from "../result.js";
+} from "../ports/secret-store";
+import { err, ok, type Result } from "../result";
 
 type StoredSecret = { name: string; value: string };
 

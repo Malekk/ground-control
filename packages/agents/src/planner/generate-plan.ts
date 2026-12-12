@@ -7,8 +7,8 @@ import {
   type ValidatedPlan,
   validatePlan,
 } from "@ground-control/core";
-import { type AgentError, ensureToolCapableModel, llmError } from "../errors.js";
-import { buildPlannerMessages, PLANNER_SYSTEM_PROMPT } from "./prompt.js";
+import { type AgentError, ensureToolCapableModel, llmError } from "../errors";
+import { buildPlannerMessages, PLANNER_SYSTEM_PROMPT } from "./prompt";
 
 /** Tentatives au total : la première, puis une relance avec les erreurs. */
 export const MAX_PLAN_ATTEMPTS = 2;

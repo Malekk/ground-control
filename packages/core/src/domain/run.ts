@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { idSchema } from "./common.js";
+import { idSchema } from "./common";
 
 /** Statuts alignés sur l'enum `run_status` de la base. */
 export const runStatusSchema = z.enum(["queued", "running", "succeeded", "failed", "cancelled"]);

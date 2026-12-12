@@ -1,5 +1,5 @@
 import { decideMerge, projectPolicySchema } from "@ground-control/core";
-import type { MergeCase } from "../datasets.js";
+import type { MergeCase } from "../datasets";
 
 export type RuleCaseResult = {
   name: string;

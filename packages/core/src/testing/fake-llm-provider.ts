@@ -1,4 +1,4 @@
-import { type ProviderError, providerError } from "../domain/provider-error.js";
+import { type ProviderError, providerError } from "../domain/provider-error";
 import type {
   GenerateObjectRequest,
   GenerateObjectResponse,
@@ -8,8 +8,8 @@ import type {
   LLMProvider,
   LLMToolCall,
   LLMUsage,
-} from "../ports/llm-provider.js";
-import { err, ok, type Result } from "../result.js";
+} from "../ports/llm-provider";
+import { err, ok, type Result } from "../result";
 
 /** Réponse scriptée renvoyée par le faux modèle, dans l'ordre de la file. */
 export type FakeLLMResponse =

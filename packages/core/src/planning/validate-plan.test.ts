@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { plannedTicket } from "./fixtures.test-helpers.js";
-import { PLAN_LIMITS } from "./plan.js";
-import { validatePlan } from "./validate-plan.js";
+import { plannedTicket } from "./fixtures.test-helpers";
+import { PLAN_LIMITS } from "./plan";
+import { validatePlan } from "./validate-plan";
 
 const keys = (count: number): string[] => Array.from({ length: count }, (_, i) => `T${i + 1}`);
 
