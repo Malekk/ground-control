@@ -1,9 +1,12 @@
+import { connection } from "next/server";
 import type { ReactNode } from "react";
 import { AppNavigation } from "@/components/app-navigation";
 import { requireCurrentUser } from "@/lib/auth/server";
 
 // Pages de l'application : réservées aux utilisateurs connectés.
 export default async function AppLayout({ children }: { children: ReactNode }) {
+  // Pages liées à la session : rendues à chaque requête, jamais prérendues au build.
+  await connection();
   const user = await requireCurrentUser();
 
   return (

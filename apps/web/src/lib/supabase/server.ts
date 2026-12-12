@@ -7,8 +7,10 @@ import { getSupabaseConfig } from "./config";
  * lié aux cookies de la requête courante.
  */
 export async function createSupabaseServerClient() {
-  const { url, anonKey } = getSupabaseConfig();
+  // Lire les cookies d'abord : la route devient dynamique et n'est jamais prérendue au build,
+  // donc la configuration n'est exigée qu'à l'exécution.
   const cookieStore = await cookies();
+  const { url, anonKey } = getSupabaseConfig();
 
   return createServerClient(url, anonKey, {
     cookies: {
