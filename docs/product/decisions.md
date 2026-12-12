@@ -37,7 +37,7 @@ n'est pas mergée (D-001).
 
 | Étape | Voie A (cœur)                                  | Voie B (infra)                   | Jalon utilisable               |
 | ----- | ---------------------------------------------- | -------------------------------- | ------------------------------ |
-| 1     | #6 ports + fakes                               | #3 schéma, schéma V1 (D-004), #4 | Je me connecte                 |
+| 1     | #6 ports + fakes                               | #3 schéma, #4, schéma V1 (D-004) | Je me connecte                 |
 | 2     | #9 logique pure (schéma ticket, ordre, cycles) | #5 coffre de secrets             | J'enregistre mes clés          |
 | 3     | #16 évals sur fixtures                         | #7 couche IA                     | —                              |
 | 4     | #8 chat → spec                                 | #10 connecteur GitHub            | Idée → spec → tickets GitHub   |
@@ -58,8 +58,8 @@ Format : contexte, décision, conséquence. Les identifiants ne sont jamais réu
 - **Décision** : toute branche part de `dev`, toute PR cible `dev`. Si la dépendance n'est pas mergée, la branche
   part de la branche de la dépendance et sa PR cible cette branche (branche empilée) ; elle est rebasée sur `dev`
   après le merge de la dépendance. Les PR vers `dev` sont **fusionnées automatiquement quand la CI est verte**
-  (ruleset « Protection dev », méthode merge uniquement) : l'auteur lance `gh pr merge <n> --auto --merge` après
-  `gh pr create --base dev`. Seul l'humain fusionne `dev` dans `main`.
+  (ruleset « Protection dev », méthode merge uniquement) : c'est l'orchestrateur ou l'humain qui active ce
+  merge automatique ; un agent n'en lance jamais lui-même (« Ne jamais merger soi-même », `AGENTS.md`). Seul l'humain fusionne `dev` dans `main`.
 - **Conséquence** : la description de chaque PR empilée indique « Empilée sur #N ». Cette règle concerne le dépôt
   Ground Control lui-même ; le merge automatique des PR des dépôts produits est un sujet distinct (D-011, #12).
 
@@ -83,7 +83,7 @@ Format : contexte, décision, conséquence. Les identifiants ne sont jamais réu
 - **Contexte** : le schéma de #3 (PR #20) ne contient pas toutes les colonnes citées dans l'analyse (statut du
   projet, version de spec, risque des tickets, coût des runs…).
 - **Décision** (révisée à la demande du PO) : un **ticket unique « Compléter le schéma V1 »**, porté par la voie B
-  juste après #3 et avant #4, ajoute en **une seule nouvelle migration** : `projects.status` (`active | paused`),
+  juste après #3 et avant #5 (#4 n'en dépend pas), ajoute en **une seule nouvelle migration** : `projects.status` (`active | paused`),
   `projects.default_branch`, `projects.llm_provider`, `projects.llm_model` (D-016) ; `specs.version` (unique par
   projet) ; `tickets.risk`, `tickets.acceptance_criteria`, `tickets.depends_on`, `tickets.files`,
   `tickets.position`, `tickets.plan_key` ; `runs.model`, `runs.attempt`, `runs.input_tokens`, `runs.output_tokens`,
@@ -172,7 +172,9 @@ Format : contexte, décision, conséquence. Les identifiants ne sont jamais réu
 - **Contexte** : #12 parle de « faible seulement par défaut » ; prudence requise au démarrage.
 - **Décision** : à la création d'un projet, le merge automatique est **désactivé**. Quand l'humain l'active, la
   valeur par défaut est `["low"]` ; `medium` peut être ajouté, `high` jamais. Conditions toujours obligatoires :
-  CI verte (tous les checks requis), branche principale protégée (vérifiée via l'API), aucun chemin interdit
+  CI verte (tous les checks requis), branche principale protégée (vérifiée par le champ `protected` de
+  `GET /repos/{owner}/{repo}/branches/{branch}` et par `GET /repos/{owner}/{repo}/rules/branches/{branch}`, qui ne
+  demandent pas la permission Administration), aucun chemin interdit
   modifié, projet actif, budget non dépassé. Chaque décision (merge ou attente) écrit un événement
   `merge.decided` avec sa raison.
 - **Conséquence** : un projet neuf ne merge rien seul ; le merge auto est un choix explicite, tracé
@@ -222,7 +224,9 @@ Format : contexte, décision, conséquence. Les identifiants ne sont jamais réu
   Le catalogue des modèles (identifiant, fournisseur, prix par million de jetons, `supportsTools`,
   `supportsStructuredOutput`) est un fichier versionné dans `packages/connectors` ; il est la seule source des prix.
   Les tâches qui exigent l'appel d'outils (chat, planificateur) refusent un modèle `supportsTools: false`
-  (ex. DeepSeek R1) avec l'erreur typée `model_lacks_tools`. L'agent qui code dans la CI utilise Claude Code avec
+  (ex. DeepSeek R1) avec l'erreur typée `model_lacks_tools`. Les sorties structurées passent par la sortie JSON
+  native du fournisseur ou par `tool_choice: auto`, **jamais par un appel d'outil forcé** (`claude-opus-5-5`
+  refuse `tool_choice` `any` ou `tool`) ; #7 le vérifie avec la version installée de `@ai-sdk/anthropic`. L'agent qui code dans la CI utilise Claude Code avec
   le modèle par défaut de l'action.
 - **Conséquence** : ajouter un modèle = une ligne de catalogue et un test, pas de changement du cœur.
 
