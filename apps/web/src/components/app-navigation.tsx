@@ -3,9 +3,14 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Button } from "@/components/ui/button";
+import { signOut } from "@/lib/auth/actions";
 import { isActiveItem, navigationItems } from "@/lib/navigation";
 
-export function AppNavigation() {
+type AppNavigationProps = {
+  userLabel: string;
+};
+
+export function AppNavigation({ userLabel }: AppNavigationProps) {
   const pathname = usePathname();
 
   return (
@@ -31,6 +36,15 @@ export function AppNavigation() {
           </Button>
         );
       })}
+      <form
+        action={signOut}
+        className="ml-auto flex items-center gap-2 md:mt-auto md:ml-0 md:flex-col md:items-stretch"
+      >
+        <span className="px-2 text-sm text-muted-foreground">{userLabel}</span>
+        <Button type="submit" variant="outline" className="md:justify-start">
+          Se déconnecter
+        </Button>
+      </form>
     </nav>
   );
 }
