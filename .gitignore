@@ -13,3 +13,8 @@ coverage/
 
 # Instructions propres à Claude Code : fichier local qui importe AGENTS.md
 CLAUDE.md
+
+# Rapports Playwright
+playwright-report/
+test-results/
+blob-report/
