@@ -1,0 +1,9 @@
+{
+  "id": "dpl_prod",
+  "url": "app-xyz-acme.vercel.app",
+  "readyState": "ERROR",
+  "target": "production",
+  "createdAt": 1765533800000,
+  "meta": { "githubCommitSha": "abc123" },
+  "gitSource": { "type": "github", "ref": "main", "sha": "abc123" }
+}

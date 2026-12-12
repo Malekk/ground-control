@@ -1,0 +1,41 @@
+{
+  "deployments": [
+    {
+      "uid": "dpl_preview",
+      "id": "dpl_preview",
+      "url": "app-git-feat-acme.vercel.app",
+      "readyState": "READY",
+      "state": "READY",
+      "target": null,
+      "created": 1765533600000,
+      "createdAt": 1765533600000,
+      "meta": { "githubCommitSha": "abc123", "githubCommitRef": "feat/x" },
+      "gitSource": { "type": "github", "ref": "feat/x", "sha": "abc123" }
+    },
+    {
+      "uid": "dpl_old",
+      "id": "dpl_old",
+      "url": "app-old-acme.vercel.app",
+      "readyState": "CANCELED",
+      "state": "CANCELED",
+      "target": "production",
+      "created": 1765533700000,
+      "createdAt": 1765533700000,
+      "meta": { "githubCommitSha": "abc123", "githubCommitRef": "main" },
+      "gitSource": { "type": "github", "ref": "main", "sha": "abc123" }
+    },
+    {
+      "uid": "dpl_prod",
+      "id": "dpl_prod",
+      "url": "app-xyz-acme.vercel.app",
+      "readyState": "BUILDING",
+      "state": "BUILDING",
+      "target": "production",
+      "created": 1765533800000,
+      "createdAt": 1765533800000,
+      "meta": { "githubCommitSha": "abc123", "githubCommitRef": "main" },
+      "gitSource": { "type": "github", "ref": "main", "sha": "abc123" }
+    }
+  ],
+  "pagination": { "count": 3, "next": null, "prev": null }
+}

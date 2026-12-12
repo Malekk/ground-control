@@ -1,4 +1,6 @@
 // Domaine et ports de Ground Control. Aucune dépendance vers un SDK externe.
+
+export * from "./deployments/index.js";
 export * from "./domain/common.js";
 export * from "./domain/event.js";
 export * from "./domain/policy.js";
