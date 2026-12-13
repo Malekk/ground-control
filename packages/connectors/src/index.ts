@@ -15,4 +15,5 @@ export {
   type LanguageModelBuilder,
 } from "./llm/factory";
 export { connectMcpServer } from "./llm/mcp";
+export * from "./upstash/index";
 export { VaultSecretStore } from "./vault/vault-secret-store";
