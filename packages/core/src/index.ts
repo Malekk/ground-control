@@ -8,6 +8,7 @@ export * from "./domain/run";
 export * from "./domain/secret-value";
 export * from "./domain/spec";
 export * from "./domain/ticket";
+export * from "./llm/index";
 export * from "./maintenance/index";
 export * from "./planning/index";
 export * from "./ports/deploy-provider";
