@@ -17,3 +17,4 @@ export {
 export { connectMcpServer } from "./llm/mcp";
 export * from "./upstash/index";
 export { VaultSecretStore } from "./vault/vault-secret-store";
+export * from "./vercel/index";
